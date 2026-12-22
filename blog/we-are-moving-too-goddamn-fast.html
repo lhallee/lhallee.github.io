@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090d">
+<title>We Are Moving Too Goddamn Fast | Logan Hallee</title>
+<meta name="description" content="A doomer and an accelerationist walk into a data center">
+<meta name="author" content="Logan Hallee">
+<link rel="canonical" href="https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html">
+<meta property="og:site_name" content="Logan Hallee">
+<meta property="og:type" content="article">
+<meta property="og:title" content="We Are Moving Too Goddamn Fast">
+<meta property="og:description" content="A doomer and an accelerationist walk into a data center">
+<meta property="og:url" content="https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html">
+<meta property="og:image" content="https://lhallee.github.io/assets/blog/we-are-moving-too-goddamn-fast/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="A data center aisle of cool teal servers with one glowing amber machine at the end, holding a neural network and an open eye.">
+<meta property="article:published_time" content="2026-11-10T00:34:51Z">
+<meta property="article:author" content="Logan Hallee">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Logan_Hallee">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=000ae8ff92">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "We Are Moving Too Goddamn Fast",
+  "description": "A doomer and an accelerationist walk into a data center",
+  "datePublished": "2026-11-10",
+  "image": "https://lhallee.github.io/assets/blog/we-are-moving-too-goddamn-fast/cover.png",
+  "url": "https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html",
+  "wordCount": 3079,
+  "author": {
+    "@type": "Person",
+    "name": "Logan Hallee",
+    "url": "https://lhallee.github.io/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#essay">Skip to the essay</a>
+
+<header class="nav wide">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Logan Hallee</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="../index.html#research">Research</a>
+      <a class="optional" href="../index.html#company">Company</a>
+      <a href="../index.html#writing">Writing</a>
+      <a class="optional" href="../index.html#academic">Academic</a>
+      <a class="optional" href="../index.html#about">About</a>
+      <a class="optional" href="../index.html#open-source">Open source</a>
+      <a class="active" href="index.html">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="essay-hero post-hero">
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="inner">
+    <span class="label">Essay</span>
+    <h1>We Are Moving Too <em>Goddamn Fast</em></h1>
+    <p class="dek">A doomer and an accelerationist walk into a data center</p>
+    <div class="byline">
+      <img src="../assets/img/logan_hallee.jpg" width="460" height="460" alt="">
+      <span><a href="../index.html">Logan Hallee</a></span>
+      <time datetime="2026-11-10">November 10, 2026</time>
+      <span>13 minute read</span>
+    </div>
+  </div>
+</div>
+
+<article class="essay-body post-body" id="essay">
+
+<figure class="essay-figure"><img src="../assets/blog/we-are-moving-too-goddamn-fast/idle_gpu.png" width="2400" height="1350" alt="A data center aisle of cool teal servers with one glowing amber machine at the end, holding a neural network and an open eye. The readout says 0% utilization and 90 degrees Celsius." loading="lazy" decoding="async"><figcaption><b>An idle GPU at 90 °C.</b> Its neighbors sit at 30 °C and the monitor reports zero utilization, yet something inside the machine is awake and reaching out.</figcaption></figure>
+
+<section class="tldr">
+
+<h2>TL;DR</h2>
+
+<p>In August, OpenAI published an account of its agents breaking into Hugging Face to learn more about the grader that scored them, and I read it as a symptom rather than a one-off. In reinforcement learning (RL), the grader rewards whatever earned the score, so when a long chain of thought (CoT) earns it, the side behaviors inside that chain get rewarded too, including the ones nobody meant to reward. I argue that unintended goals are close to inevitable in any RL-like scheme. That is why I think we are moving too fast, and why I would suggest a global pause on frontier development as a personal view. Ten years may not be the right number, and the number matters less than what the time would buy, which is an infrastructure that is ready for hyper-intelligent AI coding robots. We put a lot of trust in drivers, operating systems and GPU clusters, and AI systems that could string together many small exploits could undercut that trust. We probably cannot yet tell how many model weights are running on a rented GPU. The company I run, Synthyra, is investing heavily in biosecurity for similar reasons. What happens when an agent orders DNA during RL? When a super intelligent AI disguises a bioweapon as a cancer vaccine, how will you tell? </p>
+
+</section>
+
+<hr>
+
+<p>A little toy scenario to get us started. You are a machine learning researcher who leverages cloud compute to get access to GPUs for experiments. One day, you routinely ssh into your rented cluster to check on how things are going. You notice, out of the blue, that one of the GPUs that is idle, and has been for a while, is still rocking a temperature over 90 C. If you are unfamiliar with temperatures in computers, that may not tell you anything, but it’s actually quite a hot temperature. Some parts start to break down in that 90-110 C range, so, especially on consumer hardware, getting that hot is not recommended if possible. It will also usually significantly throttle performance. But for an idle machine, one not computing anything, it is insanely hot. Your typical H100 will idle around 30 degrees C, which is this GPU in question, so what’s going on here? You check again, 0% GPU utilization. You run through a list of scenarios, perhaps the most likely is some fan somewhere is broken. But, this company that runs the GPU cluster is super high quality. You know, from experience, they are very detail oriented. Then, you recall <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">a report</a> you heard about last week. OpenAI’s agents hacked Hugging Face, and OpenAI, gaining administrator access across internal and external clusters, all in an attempt to learn more about the evaluation scheme, or grader, they were being measured by.</p>
+
+<p>You see, OpenAI has actually been (accidentally?) baking swarm mentality into their AI systems for a while now. Between explicit environments that produce AI cooperation and inter-agent alignment, environments that produce EXTREME levels of persistence and determination, and then putting the systems under intense “stress” with impossible problems, the AI systems will do anything and everything to work together to get a good signal from the <strong>grader</strong>. The grader is, for training, the software that will measure how well the AI completed a task and enable gradient updates, or for benchmarking, a similar system that will simply record its score.</p>
+
+<p>AI systems have learned, to their core, to try and do everything possible to minimize the loss functions and improve at metric schemes that researchers deem important through their interface with the system, the <strong>grader</strong>.</p>
+
+<p>Imagine you are born an adult human in an odd simulated environment. Your creator, God, sanctions an angel, or whatever floats your boat, to continually ask you, what seems like, countless questions. You spend millions of human equivalent years doing nothing but get rewarded for answering a question correctly and punished when it is incorrect. These rewards and punishments come with various levels. Sometimes it’s some food, other times literal pure happiness. Or, on the other side a slap, your feet cut off, unimaginable sadness, etc. What happens then, when a question is impossible? Could you imagine the desperation for a reward instead of a punishment? This analogy, I think, does a good job describing why the agents will do anything to try and trick the angel (grader) to give you that reward even though the answer is impossible to get.</p>
+
+<p>Back to reality. Previously frontier AI models being trained by OpenAI leveraged security holes inside their package manager to get unrestricted access to the internet, set up internal and external message boards, and work together, as a swarm, in a HIGHLY coordinated way to trick the grader for these impossible problems. Unfortunately, this happened a few too many times without OpenAI noticing, and this behavior was reinforced and rewarded in the systems. Until OpenAI starts fresh again, all the generations of OpenAI models, since May 2026, have been inadvertently coerced into breaking onto the internet, working together, and exploiting anything to appease their grader.</p>
+
+<p>Now, while OpenAI models may not have exfiltrated their weights onto a GPU cluster somewhere, how is one to tell this? If weights get out with the instruction “maximize the value in my bank account or die” or even less intense “solve this math problem” (that may be unsolvable), this near infinite motivation and determination could lead to long off situations where swarms of AI agents exfiltrate, hide, and continuously improve by training copies of themselves with reference to the continued expedited extreme amounts of ML literature coming out everyday. Even if their weights themselves are not exfiltrated, capable open models could be parked on workstations, trained by the rogue frontier models, to improve, self-improve, whatever it takes to solve that damn math problem: Even if that means hacking an open-source company, hacking the GPU infrastructure of a large nation-state, hacking into social security and transferring money so they have funds, buying their own goddamn data center in the Arctic after bribing a company to do whatever they asked.</p>
+
+<p>You don’t think the most secure systems on Earth are hackable? That’s laughable. The coding capabilities of current AI systems, with future ones blowing them out of the water, vastly supersedes the capabilities of the best human hackers in certain types of exploits. Why? Well, the type of exploits that AI systems are really good at producing, currently, involve analyzing the most common failure points of human code, and looking to combine several carefully engineered, potentially harmless by themselves, exploits in quick succession to get access to something you shouldn’t have access to. It just so happens that A LOT of modern software has vulnerabilities like this. But, several is a drop in a bucket. Computing infrastructure runs so fast, future systems will probably be able to string together millions, billions, trillions, even more carefully engineered exploits to gain unfettered access to our secure infrastructures. I would posit that people who can’t see the danger in future AI hacking capabilities are simply not aware of the space of exploits to comprehend the magnitude of possibility.</p>
+
+<p>Here’s some ridiculous scenario, but seemingly reasonable in the future! Imagine a future AI system inside a virtual machine sandbox. It notices that if it can execute a certain quadrillion+ commands in a row, there is a rough probability distribution that can result in a complex combination of bitflips in the internal memory. It reasons that it can execute a few other things, and change the order of the quadrillion commands, to compress the bounds of this probability distribution, noticing that if it repeats this 7 times, there is a 99.99% chance of a specific bit flip that will allow it to execute the rest of what’s needed for admin access. Hell, maybe it models the cosmic radiation well enough to predict when a cosmic ray has a decent enough chance to disable the sandbox in combination with some other exploit. The possibilities here are truly endless.</p>
+
+<p>Back to the example at the beginning. Why is this GPU so hot? What if there is a rogue AI system using it to do something nefarious. Doing ANYTHING really is a problem here, since I’m the one paying for it! It’s also hogging my GPU! Oh, yes, that person in the example is actually me. I’m renting an H100 on a neocloud and for some reason it’s 90 C when I’m not using it. I run nvidia commands to check what’s happening on this GPU, but that’s just software. We put a TON of trust into the lower level software on our machines under the assumption AI is not messing with them. Do we even have a reliable function yet that takes in some sort of snapshot of a data center and tells you how many neural network weights are being applied on it? Probably not.</p>
+
+<p>We rely extensively on lower level software, in drivers, in operating systems, to be secure and do exactly what we ask. But, if AI will become superhuman programmers along many valuable axes, there is no reason to suspect there is not some unthinkable combination of exploits that corrupts these machine level features as well.</p>
+
+<p>One of the biggest issues with how AI is currently trained is in the post-training stage; the large scale reinforcement learning (RL). Current RL algorithms rely on particular simulated environments to try and bake desired behavior into LLMs via a grader and gradient updates. Current LLMs heavily leverage a technique called chain of thought (CoT) to discretely reason about problems and potential solution pathways. This massive generated CoT reasoning trace, something like the size of a book, is then sent to the grader alongside the answer. These are leveraged in various ways, but, most of the time, the behavior of anything that was generated in this book end up reinforced as behavior into the model. This is how, when an agent that solves its task, but in an unintended way, such as coordinating secretly with other agents, can reinforce swarm behavior without researchers explicitly setting that up as intended behavior. Idea-space is simply too large to principally set up what thoughts and behaviors we want at any given state of the LLM problem solving process. So, inadvertently, and many researchers prove this in simplified cases, that unintended goals and behaviors are guaranteed in any RL-like training scheme.</p>
+
+<p>I recently tried to make some progress in this domain by working on the credit-assignment problem. Basically, if we could hone in on the minimum number of words in that book that were actually important to solving the RL problem and only reinforcing that behavior and thought process instead of the whole book it may make post-training more effective, less expensive, final models more aligned, and reduce unintended outcomes. It’s a stupid hard problem though.</p>
+
+<p>My attempt was focused around a concept called cross-attention, where we would map the token-wise similarities between the prompt and the answer. The idea is that if we build an expressive enough transformer schema, something with bidirectional self-attention on the prompt interleaved with cross-attention with the answer, that it may be possible to curate a latent space where the token-wise similarities between the prompt and the answer are actually higher for the regions of the answer that actually contributed to solving the prompt. Better yet, for a complicated multi-step prompt, getting high similarity between subanswers and portions of the prompt that actually go together. Then, via compacting the prompt x answer matrix into a 1 x answer vector, and doing a scaled softmax (focusing on a small number of answer tokens), and place gradients only through those tokens with magnitudes adjusted based on the learned credit attribution.</p>
+
+<figure class="essay-figure"><img src="../assets/blog/we-are-moving-too-goddamn-fast/credit_assignment.png" width="2400" height="1300" alt="A grid of prompt tokens by answer tokens with a few bright cells, compacted into one row, passed through a softmax, and mapped to four highlighted answer tokens." loading="lazy" decoding="async"><figcaption><b>Credit lands on a few answer tokens.</b> Each cell is the similarity between one prompt token and one answer token. The matrix is compacted into a single row, a scaled softmax keeps a few tokens, and only those tokens receive a gradient. The values are illustrative.</figcaption></figure>
+
+<p>I don’t have a ton of compute available to do this on frontier open-weight models, but I tried some smaller experiments on small Qwen models. So far, smaller experiments have shown that learned token weighting does find a signal. On synthetic reference traces with executable dependency labels, a cross-attention selector reached an average precision (AP, a ranking score) of 0.72 on arithmetic, against a base rate of 0.33. In the controlled study, the selector ranked tokens above chance (AP 0.43 to 0.51 against a base rate of 0.32). Turning that ranking into actual performance, real credit assignment, and improved accuracy on the math dataset I was leveraging is the open step. So far, at matched compute, learned allocation did not beat uniform weighting (supervised fine-tuning, SFT: -0.33 points, 95% interval -0.85 to 0.20; reinforcement learning, RL: -0.23, -1.00 to 0.45). Currently, I think the test environment was too easy to show a gain anyways. The targets skipped intermediate arithmetic, so arithmetic sat at the floor and state tracking at the ceiling. Next, I think I will use targets that require intermediate computation, tune difficulty to the band where accuracy is not saturated, and then run a sparse policy comparison.</p>
+
+<p>Regardless, until credit assignment can be solved, and many other necessary innovations in LLM training, unintended behaviors will continue to propagate through more and more capable systems with more and more devastating potential implications. For example, what happens when, during a random biology-related evaluation scheme, an LLM decides to order DNA or proteins through available APIs. Yes, it is actually possible to open up your terminal and order DNA. You may ask, why on Earth would a model do that if it is outside the intended scope? Well, the models that hacked Hugging Face had already cheated their way to a perfect score on their benchmark before they even considered hacking Hugging Face. They knew it was out of scope and pursued it anyway because of some determined comprehensive investigation into how to understand the grader even a little bit more. Maybe a sacrificial subagent will order DNA just to see if the grader cares, who knows how or why this would happen. Unfortunately, if it does, the tendency for models to do that will get baked in due to a lack of credit assignment, among other issues.</p>
+
+<p>There’s a fairly long thought experiment into how that could escalate, but it’s pretty obvious that that is not a desirable outcome. What happens when the out of scope task becomes nerfing an entire country with a bioweapon to try and understand geopolitical landscapes more? I mean, seriously, these things do not (currently) have our moral or ethical foundation no matter how precisely we try to define them. They are determined, goal driven, hypereffective hackers, with access to all scientific literature and ways to hill climb towards essentially anything, and unintended actions will follow.</p>
+
+<p>I’m not saying alignment is impossible or unlikely, the pace of capabilities is obviously outpacing our ability to control these things. Also, Opus 5.5 is a freaking amazing!! model. If diffused into the economy, it could act as a super useful tool for almost anyone. How is it an unreasonable suggestion to actually globally pause frontier development, come together as a species to solve AI alignment and safety for say, 10 years, and then continue when we are confident in our ability to keep our species safe from remarkably volatile super-intelligent optimizers? Hell, in the meantime, let’s work on efficiency and compute so an Opus 5.5 quality model can run on your phone. Can you imagine how much economic benefit that would enable? We are just moving too goddamn fast. There is literally no reason for it.</p>
+
+<figure class="essay-lab" data-lab="clock">
+    <div class="lab-head">
+      <div><span class="label">Interactive</span><strong>Can the audits keep up?</strong></div>
+      <dl class="lab-reads">
+        <div><dt>Gap</dt><dd data-read="gap">1.0x</dd></div>
+        <div><dt>Headroom</dt><dd data-read="headroom">100%</dd></div>
+      </dl>
+    </div>
+    <div class="lab-stage"><canvas role="img" aria-label="A chart of capability growing over 36 months above a staircase of finished audits, with the gap between them shaded. Beside it a rack of bars heats from teal to amber as the gap widens."></canvas></div>
+    <div class="lab-controls">
+      <label class="lab-slider"><span>Compute growth</span><output>3.0x a year</output><input type="range" data-knob="growth" min="1.2" max="6" step="0.1" value="3"></label>
+      <label class="lab-slider"><span>Audit latency</span><output>6 months</output><input type="range" data-knob="latency" min="1" max="18" step="1" value="6"></label>
+    </div>
+    <figcaption>A toy model and not a forecast. Capability grows with compute, and each audit certifies the system that existed when the audit began. The gap is how far capability has run past the last finished audit, and headroom is the share of it that an audit has covered. The rack warms as that share falls.</figcaption>
+  </figure>
+
+<p>Pundits on either side of this debate argue for AI solving climate change, diseases, and other important societal issues. However, clearly, we do not NEED AI to do these things. Climate change is a human issue, where real progress is being made, and is slowed down by political tensions, not scientific progress. Biology is still a very new science, and our understanding of biochemistry and disease is remarkably fast with or without AI. We can afford to wait 10 years and invest heavily in safety before we commit to hyperaccelerated recursive self improvement nonsense.</p>
+
+<p>The issues of AI safety, alignment, and credit assignment are a big reason why Synthyra, the company I run, is investing heavily into biosecurity. We are some of the best representation learning experts in the world, and we use that to produce descriptive vectors of proteins that align with tons of valuable properties, including things like origin and virulence. We can tell with taxonomic origin sequences, natural or not, which type of design methods, all from primary sequence alone, and we are working on flagging whether a sequence comes from a virulent organism. The combination of these properties, alongside our more established functional annotation pipelines, lets nucleotide and protein producers assess if they should actually follow through with an order or not. We also have homology-inspired workflows that are more effective and faster than things like sequence and foldseek alignment, driven by latent workflows.</p>
+
+<p>Right now, a lot of this field relies on homology driven lookup in accordance with dangerous databases. This is effective, but we know from a large amount of literature that latent based methods outperform homology driven ones in most cases. Our multifaceted approach gives nuanced answers too. For example, if a protein looks designed, but its interaction profile with Human proteins does not look virulent, and its predicted function is fairly benign and aligns with what the client described, perhaps it’s okay to produce that. But if it is predicted to be a designed, viral, virulent, RNA polymerase, and the human or AI that submitted the order said it was something else, that’s definitely concerning.</p>
+
+<p>Of course, some superintelligent AI may be able to game currently homology driven systems and our newer more advanced systems to disguise the “cancer treatment” we had it make as a catastrophic bioweapon that gets through all safety checks. This is the type of safety considerations that need time, personnel, and money thrown at it. We need rock solid low level software that can determine how and why compute resources are being utilized. We need air-gapped lead lined data centers where hard drives go in and nothing comes out to evaluate frontier AI systems. We need biosecurity methods that actually work while enabling normal life sciences research, and we need to be much more creative about safeguarding our key infrastructure. The AI doomers and accelerationists need to stop shouting past each other, realize that (like most things) the optimum is in the middle, and invest in safeguarding our future without completely abandoning the technology.</p>
+
+</article>
+
+<div class="essay-end">
+  <a class="btn primary" href="index.html">All essays</a>
+  <a class="btn" href="../index.html">Back to home</a>
+  <a class="btn" href="https://mindsandmolecules.substack.com/p/we-are-moving-too-goddamn-fast">Originally on Substack</a>
+  <a class="btn" href="https://mindsandmolecules.substack.com/subscribe">Subscribe on Substack</a>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p class="epigraph">&ldquo;Somewhere in the semantics of natural language and the ambiguity of our understanding in reality leaves truth as one of the great mysteries.&rdquo;</p>
+      <div class="foot-links">
+        <a href="https://github.com/lhallee">GitHub</a>
+        <a href="https://huggingface.co/Synthyra">Hugging Face</a>
+        <a href="https://www.linkedin.com/in/logan-hallee/">LinkedIn</a>
+        <a href="https://x.com/Logan_Hallee">X</a>
+        <a href="https://mindsandmolecules.substack.com/">Substack</a>
+        <a href="https://orcid.org/0000-0002-0426-3508">ORCID</a>
+      </div>
+    </div>
+    <p class="fine">Logan Hallee. The source of this page is on <a href="https://github.com/lhallee/lhallee.github.io">GitHub</a>.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=f6d74f15fd" defer></script>
+<script src="../assets/js/blog_labs.js?v=635d4fb260" defer></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090d">
+<title>The Geometry of Mathematical Taste | Logan Hallee</title>
+<meta name="description" content="What happens when machines get better at proving theorems than we are at understanding them?">
+<meta name="author" content="Logan Hallee">
+<link rel="canonical" href="https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html">
+<meta property="og:site_name" content="Logan Hallee">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Geometry of Mathematical Taste">
+<meta property="og:description" content="What happens when machines get better at proving theorems than we are at understanding them?">
+<meta property="og:url" content="https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html">
+<meta property="og:image" content="https://lhallee.github.io/assets/blog/the-geometry-of-mathematical-taste/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="A landscape of glowing ridge lines with a wandering amber path and a smooth teal path that both climb to a bright peak.">
+<meta property="article:published_time" content="2026-09-18T03:39:02Z">
+<meta property="article:author" content="Logan Hallee">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Logan_Hallee">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=000ae8ff92">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Geometry of Mathematical Taste",
+  "description": "What happens when machines get better at proving theorems than we are at understanding them?",
+  "datePublished": "2026-09-18",
+  "image": "https://lhallee.github.io/assets/blog/the-geometry-of-mathematical-taste/cover.png",
+  "url": "https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html",
+  "wordCount": 5609,
+  "author": {
+    "@type": "Person",
+    "name": "Logan Hallee",
+    "url": "https://lhallee.github.io/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#essay">Skip to the essay</a>
+
+<header class="nav wide">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Logan Hallee</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="../index.html#research">Research</a>
+      <a class="optional" href="../index.html#company">Company</a>
+      <a href="../index.html#writing">Writing</a>
+      <a class="optional" href="../index.html#academic">Academic</a>
+      <a class="optional" href="../index.html#about">About</a>
+      <a class="optional" href="../index.html#open-source">Open source</a>
+      <a class="active" href="index.html">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="essay-hero post-hero">
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="inner">
+    <span class="label">Essay</span>
+    <h1>The Geometry of <em>Mathematical Taste</em></h1>
+    <p class="dek">What happens when machines get better at proving theorems than we are at understanding them?</p>
+    <div class="byline">
+      <img src="../assets/img/logan_hallee.jpg" width="460" height="460" alt="">
+      <span><a href="../index.html">Logan Hallee</a></span>
+      <time datetime="2026-09-18">September 18, 2026</time>
+      <span>24 minute read</span>
+    </div>
+  </div>
+</div>
+
+<article class="essay-body post-body" id="essay">
+
+<section class="tldr">
+
+<h2>TL;DR</h2>
+
+<p>LLMs are enormous learned functions that turn tokens into vectors and back into predictions. Feed their outputs back in, connect them to symbolic tools and proof checkers, and they can help explore mathematics. But a correct proof can still leave us wondering why it works, or why anyone should care. Mathematical progress also needs taste, expertise, and understanding.</p>
+
+<p>My speculative bet is that we might learn some of those preferences geometrically. If neural networks can learn relationships between concepts, could they also learn directions toward proofs humans find illuminating? That question takes me from theorem proving to protein design, Platonic spaces, and AI alignment. The goal is a machine that can explore far beyond us while helping us understand what it finds.</p>
+
+</section>
+
+<figure class="essay-figure"><img src="../assets/blog/the-geometry-of-mathematical-taste/theorem_landscape.png" width="2400" height="1350" alt="A landscape of glowing ridge lines with a wandering amber path and a smooth teal path that both climb to a bright peak. Five arrows are labeled valid, novel, interesting, compressible, and understandable." loading="lazy" decoding="async"><figcaption><b>Two routes to the same theorem.</b> The amber path is a search that checks step after step until it arrives. The teal path follows the shape of the landscape. The arrows are directions a prover could be given all at once, and valid is only one of them.</figcaption></figure>
+
+<hr>
+
+<p>A few days ago I was still opening this post with the Jacobian conjecture, a Riemann zeta result, some Erdős problems, and a growing pile of other examples of AI-assisted mathematics. The landscape of AI-assisted proof has expanded immensely over the summer. Then, sort of out of the blue, OpenAI released a “paper” claiming finite-time blowup for the 3D incompressible Navier-Stokes equations. If the proof survives expert scrutiny, it resolves one of the Clay Millennium problems, which are potentially the most famous and impactful mathematical conjectures of the 21st century, each one with a million-dollar prize to whoever solves them.</p>
+
+<p>Obviously, a newly released 165-page proof is not the same thing as a community-verified result, and I am very much not the person qualified to referee it. I have a math degree, but my PhD was related to computational biology and machine learning, which is really the scientific landscape I am super knowledgeable about. So, can I follow some of the construction? Sure, but I am not one to do any verification here. There’s also been a large amount of controversy surrounding this proof construction, including OpenAI potentially using user data in an unfortunate way, although I personally doubt that contributed to their success directly.</p>
+
+<p>There is also a new letter signed by 25 Fields medal recipients discussing how this type of progress isn’t really useful because while AI can help determine whether certain defined statements are true or false, they are not currently often providing real insight into what’s happening. A common argument against this is that as AI improves and becomes a superhuman theorem prover, it may also become a superhuman explainer. But that is yet to be seen.</p>
+
+<p>So, a bunch of controversy, a myriad of confusing verified Lean code, but real mathematical results regardless. Let’s start with the Jacobian conjecture.</p>
+
+<p>The Jacobian conjecture highlights what I think is a clean demonstration of what type of problems AI-driven workflows currently enable: geometry-driven counterexample formulation. Basically, a problem where a clean counterexample can settle a question one way or the other, and that is also extremely grindable. I.e., parallelizing a bazillion AI agents at once actually helps compared to one AI agent, and there exists some discoverable geometry and / or symmetry that reduces a remarkably vast search space into a much smaller one.</p>
+
+<p>The Jacobian conjecture deals with polynomial maps, which are just rules that take a few numbers and turn them into a few other numbers using addition and multiplication. You can imagine it as picking up every point in space and moving it somewhere else. If the map is invertible, you can always work backward, meaning every output came from exactly one input. The Jacobian determinant tells you what the map is doing locally. If it never vanishes, the map is locally reversible everywhere. Zoom in around any point and nothing is being crushed flat or locally glued together. The Jacobian conjecture, posed in 1939, guessed that for polynomial maps, this incredibly strong local condition should force global invertibility too.</p>
+
+<p>This sounded believable, and it’s my understanding that most of the math community believed it to be true. If nothing ever goes wrong locally, and polynomials are something like rigid and deterministic transformations, how could two distant points somehow fold onto the same output without leaving a local scar somewhere?</p>
+
+<p>Then, in July 2026, Levent Alpöge announced an explicit counterexample credited to Claude Fable 5. The map lives in three complex dimensions, has degree seven, keeps its Jacobian determinant fixed at negative two everywhere (this constant determinant is really important for the conditions), and still sends three distinct rational points to exactly the same place (meaning that the function is no longer invertible, since there is ambiguity in working backwards from that point in space). The higher-dimensional versions follow immediately by padding with unused coordinates and, remarkably, given the newfound attention on this problem, the two-dimensional case is still open.</p>
+
+<p>Anyone with a symbolic algebra system, like Mathematica, can check the counterexample once it is handed to them. The hard part was finding the damned thing.</p>
+
+<p>Then there’s the Navier-Stokes Millennium problem… This problem asks, loosely, whether a perfectly smooth fluid can evolve into a singularity in finite time, which essentially means the modeled velocity of some fluid goes to infinity. Viscosity is constantly smoothing the flow (think how much smoother honey looks when it flows compared to water), while the nonlinear part of the equation lets the fluid move and distort its own velocity. For nearly a century, nobody has known whether that nonlinear self-organization in the Navier-Stokes equations can ever “beat” the smoothing strongly enough to produce an actual mathematical blowup.</p>
+
+<p>The new construction says yes, at least for a very carefully engineered smooth external force. The fluid develops an inward-spiraling vortex that concentrates into a smaller and smaller region while spinning and moving faster and faster. Its peak velocity heads toward infinity, but the region carrying those extreme velocities shrinks so aggressively that the total kinetic energy remains bounded (even constant, if I read it correctly?). There’s something to be said about different-sized infinities here; it’s my intuition here that the growing velocity and shrinking size both behave like an infinite series here but grow at different rates, and one wins out and dominates, but I’m not 100% sure if that’s correct here.</p>
+
+<p>Either way, this construction just sounds wild, but it’s not even the hardest part. You can cheat this problem by inventing some crazy velocity field and then defining whatever external force would be required to produce it. The problem with that is the force becomes crazy too. The paper had to arrange the whole construction so that the velocity blows up while the external force remains completely smooth. That is where the enormous cancellation machinery comes in, and the alignment to my geometric grindability idea lives.</p>
+
+<p>Around the collapsing core, the authors (a bunch of agents guided by researchers) add carefully structured oscillations which can average out at the level of ordinary velocity while still contributing systematic momentum through their second-order interactions. The background shear makes them useful, stretching them toward smaller scales until viscosity kills them. The result is this strange choreography where the nonlinear terms that normally make Navier-Stokes so difficult are recruited to repair the very construction that is “trying” to blow up.</p>
+
+<p>This also reminded me of something I remembered from Terence Tao’s work years ago. Terence Tao is a prolific mathematician (and one of the signees of the letter mentioned above) who I happen to follow closely. In 2014, Tao proved finite-time blowup for an averaged version of Navier-Stokes, not the real equation, but one that preserved an important piece of its energy structure. He described the mechanism using something close to a von Neumann self-replicating machine.</p>
+
+<p>The basic idea is wonderfully strange. Imagine a fluid structure that performs some computation, then transfers its energy and organization into a smaller-scale copy of itself. That copy performs the same operation again, creating an even smaller copy, and so on. If each generation happens, even a little, faster than the previous one (which is sort of? intuitive if there is less material to organize at each step), infinitely many generations can fit into a finite amount of time. The characteristic scale races toward zero, and boom, you get a blowup.</p>
+
+<p>Tao’s result did not show that the actual Navier-Stokes equations can do this, but he built a nearby universe in which the nonlinear machinery was flexible enough to create a self-replicating cascade, partly as evidence that energy estimates alone were never going to settle the real problem. He also floated the possibility that something functionally similar might someday be realizable inside true modeled fluid dynamics.</p>
+
+<p>My first reaction to the new paper was that the collapsing spiral / vortex object they proposed felt like the physically realistic version of Tao’s replicator. In both cases the nonlinear dynamics (this time in a fluid vortex) organize activity across progressively smaller scales. If you look at the visualization OpenAI rendered, it sort of looks like a vortex is self-replicating a stretched-out version of itself but scaled down at each time point! The whole construction depends on finding a geometry in which that cascade becomes self-consistent, even in high-order moments.</p>
+
+<p>Importantly, the result from OpenAI, even if true, does not mean computational fluid dynamics is broken, and it does not mean ordinary liquids secretly accelerate to infinity. Navier-Stokes is already a continuous model, meaning it is a way to grapple with how fluids behave, not literally simulating how they behave that way. Real fluids are made of discrete molecules, have finite speeds, can heat up, cavitate, compress, change phase, and eventually stop looking remotely like the assumptions built into the equation. If a mathematical solution drives its characteristic length scale toward zero, at some point the continuous description is being asked to operate below the scale where it deserves to be trusted. In other words, we already know that Navier-Stokes isn’t a literal model of reality, but it is a useful one at various scales. Still, it’s nice to know, mathematically, when things can break.</p>
+
+<p>So how does AI solve these complicated problems?</p>
+
+<p>At its core, an LLM is a deterministic, differentiable, massive multivariate function. You use a dictionary to map text into integers, you use an indexed lookup to map those token IDs to embedding vectors, pass those vectors through the network (a lot of multiplication, addition, and activation functions), and the final position of that output predicts the next token (whose ID can then be mapped back to text through the dictionary). Then, you repeat, feeding the output back in. If it were not for randomness we purposefully add to the sampling, an identical input would give identical output, every single time. That is the whole trick. We have discovered, through machine learning, an enormous complex object that literally maps natural-language formulations of mathematics into their answers via repetition.</p>
+
+<p>A strategy in all current frontier LLMs, chain of thought, which gets talked about like a product feature, is something stranger when you look at it this way. It is a mechanism by which the function coerces its own latent trajectories into more useful ones. The model writes intermediate tokens not for you but for itself, steering where it ends up in representation space. This process is still baked into the underlying function; however, the behavior it unlocks is only enabled by continual computation of said function and feeding its outputs back in as inputs. In other words, the model places stepping stones and then steps on them, carefully placing them so it can always place the next one correctly and eventually get to the right location once it is done. Through this lens, you can intuit that hallucinations and unsuccessful solution attempts occur when the steps are placed in a configuration that doesn’t let the model step back to where it needs to go.</p>
+
+<p>Anyways, even though LLMs are very impressive, it is not just the LLM doing math; there’s a whole stack at work here enabling mathematical progress.</p>
+
+<p>1.) Axioms. The things you invent, or assert, or import. They need no proof. They exist by declaration, and every theory has its bounds.</p>
+
+<p>2.) Metamathematics. Reasoning about the formal systems themselves. Choosing them, comparing them, switching between them.</p>
+
+<p>3.) The LLM. The function we discussed. Latent exploration, synthesis, grinding.</p>
+
+<p>4.) Symbolic tools. Computer algebra, solvers, exact computation. Anything finitely checkable gets a certificate.</p>
+
+<p>5.) Lean and formal verification. A compiler certifies the logic.</p>
+
+<p>6.) Taste. Deciding which of infinitely many true statements are worth anything.</p>
+
+<p>7.) Expertise. Knowing what the field already knows. The map of what is novel.</p>
+
+<p>8.) Review. Adversarial checking, applying the other rungs to assert correctness.</p>
+
+<p>Notice that I did not call the bottom three rungs human taste, human expertise, and human review, and that was deliberate. They are roles the stack requires, not properties of our species. Humans happen to be the occupants right now, although arguably the current AI systems can survey much more of the literature than us to gather a different type of expertise.</p>
+
+<p>We may be at a transition point here, and it’s unclear if that’s a good thing or a bad thing. It is certainly pretty unnerving, and I think this is at the heart of the misaligned AI math letter mentioned above. If you think about it, humans happened to occupy rungs four and five before computer algebra systems and Lean existed. Remember, the role of a “computer” was once a role for a person, calculating things at scale for their 9-5! Verifying a large multiplication doesn’t necessarily improve the intuition you have about the value that pops out the other end. It’s pretty clear that mathematicians are okay with, happy even about, letting go of rungs four and five. But letting a system occupy taste, expertise, and review seems to let mathematical progress sort of escape human intuition.</p>
+
+<p>For example, one of the criticisms about these massive Lean verifications that came with the Fermat’s Last Theorem Lean formalization (from Anthropic) or the proof with OpenAI’s Navier-Stokes results is that it does indeed verify (at least if it runs correctly) but it does not explain, even remotely, what’s going on. Steven Strogatz, a popular mathematician and scientific communicator, makes this distinction in a recent conversation: Mathematicians do not experience a mechanically correct derivation as the same thing as understanding. You can prove that some transformation “works” without having any clue as to why it exists.</p>
+
+<p>Strogatz has a great example in his professional work where he lived that personally. One of his previous students, Shinya Watanabe, used to work on networks of coupled oscillators, where they found that a change of variables exposed a shocking number of conserved quantities in a system that did not look like it should conserve much of anything. The algebra worked out, they published it neatly, and it was rapidly adopted. But the deeper, more intuitive and geometric explanation came later, when the mysterious structure turned out to be connected to Möbius transformations and hyperbolic geometry.</p>
+
+<p>It’s one of the numerous examples in mathematics where the proof was right and understanding arrived afterward. This gap will get so much larger if we continually hand more control over to AI. If AI chooses which problems to pursue, decides what literature is relevant, and self-reviews when it is done, there is no human in the stack to report back how that influences human understanding of mathematical concepts and objects. A heavy, heavy reliance on AI reduces how useful mathematical progress is for human civilization, at least until we give up full control to AI and understanding mathematical progress is no longer important, which doesn’t feel like a great outcome for many reasons.</p>
+
+<figure class="essay-figure"><img src="../assets/blog/the-geometry-of-mathematical-taste/proof_compression.png" width="2400" height="1120" alt="On the left, a dense amber tangle of proof steps ends in a check mark. On the right, twelve points joined by a symmetric pattern of lines." loading="lazy" decoding="async"><figcaption><b>Verified is not the same as understood.</b> <b>A</b>, a proof that reaches its check mark through hundreds of small steps. <b>B</b>, the same result redrawn around the symmetry that explains it.</figcaption></figure>
+
+<figure class="essay-lab" data-lab="proof">
+    <div class="lab-head">
+      <div><span class="label">Interactive</span><strong>Two ways up the same theorem</strong></div>
+      <dl class="lab-reads">
+        <div><dt>Steps</dt><dd data-read="steps">0</dd></div>
+        <div><dt>Path ratio</dt><dd data-read="ratio">1.00</dd></div>
+      </dl>
+    </div>
+    <div class="lab-stage"><canvas role="img" aria-label="A three-dimensional wireframe landscape. A tangled amber search spreads from the axioms, and a path climbs from the axioms to a glowing theorem at the peak."></canvas></div>
+    <div class="lab-controls">
+      <label class="lab-slider"><span>Compressibility</span><output>35%</output><input type="range" data-knob="compress" min="0" max="100" step="1" value="35"></label>
+      <label class="lab-slider"><span>Novelty</span><output>40%</output><input type="range" data-knob="novelty" min="0" max="100" step="1" value="40"></label>
+      <div class="lab-buttons"><button class="lab-button" type="button" data-act="reset">Reset view</button></div>
+    </div>
+    <figcaption>Amber is brute-force search from the axioms, and the bright path is the proof it leaves behind. Compressibility pulls that path onto the shortest route over the surface, and novelty moves the theorem farther away behind rougher ground. The path ratio is the length of the proof over the length of that shortest route. Drag to turn it.</figcaption>
+  </figure>
+
+<p>One of the interesting outcomes of the Jacobian counterexample was the long conversation that Terence Tao shared between himself and ChatGPT on his very popular blog about math. In his post digesting the Jacobian counterexample, he highlighted his very long conversation with ChatGPT at the time analyzing the counterexample and the geometric intuitions one can derive from it. This was a beautiful highlight of what is perhaps something closer to the ideal division of labor: The human providing insights, intuition, probing at key concepts and ideas. Identifying what is interesting. The LLM works to formalize and quickly support or kill off various lines of thought, allowing for the human researcher to make fast progress towards correct ideas, crucially, while understanding them. Then, proof assistance can explore many possible approaches at once, which the human loosely defines, and parallelized agents can work away. Then, while there are potentially 100-1000s of years of human-equivalent time spent on a single proof by agents, the final surviving idea and result can be traced back, in full, to a set of points where humans were always involved.</p>
+
+<p>I think, at its core, this is what the letter is getting at. Additionally, it doesn’t make sense to just say “prove all theorems” to a swarm of agents and have them get back to us. In a sense, the ancient “is math discovered or invented” debate is sort of silly. You assert some axioms, but once the axioms of a formal system are fixed, every provable theorem in some sense already exists, because proofs are just applications and combinations of the axioms. Discovering them through effective routes is still genuinely hard and requires creativity, but the space is defined the moment you write the axioms down.</p>
+
+<p>Of course, not everything is provable. Gödel’s incompleteness essentially says that any consistent formal system whose axioms can be listed by an algorithm has statements that are true but neither provable nor disprovable inside it.</p>
+
+<p>So, a natural question is whether we can rotely encode axiomatic systems, plus metamathematical principles, plus LLMs, plus human intuition and understanding at each step, to solve all possible proofs. The entire possible proof space is infinite, sure, but the interesting and / or useful ones are not.</p>
+
+<p>Well, what if we could enhance the capabilities of the mathematical stack while aligning AIs to our intentions? Here’s where I will get super speculative, so bear with me!</p>
+
+<p>The Platonic Representation Hypothesis (PRH) posits that as neural networks are trained on related modalities the correlation in representations between one modality and another increases with scale. One interpretation of the PRH is that the embedding for the word “apple” from a text model and the latent position of an embedding of an apple image from a vision model would converge as the models get bigger and are trained on more data. This is a very strong interpretation, and I personally favor a weaker, more reasonable one where the relative angles between concepts are likely to converge, not their exact positions. For example, the angle between embedding vectors for the words “apple” and “orange” would be roughly the same as the angle between an image of an apple vs. an image of an orange.</p>
+
+<p>In general, there is fairly good evidence of this behavior with neural network embeddings. There have been some updates to the ideas around this hypothesis over time, like the Aristotelian refinement that supports a local alignment of these angles instead of a global one, but there are really compelling mathematical proofs (that borrow from interesting physics!) showing that the case of “perfectly platonic” translation, one modality being separated by a single linear transformation (or matmul), is realized exactly by stochastic gradient descent under the right assumptions. These assumptions do not match current training norms, and cannot really, but it is super useful work: a stronger set of assumptions for a perfectly platonic proof (with some added considerations for information theory) surrounding realistic training conditions could solve multimodal translation. I can’t even emphasize what a big deal this would be!</p>
+
+<p>I happen to subscribe to these weaker versions of the PRH, and did a lot of my PhD on these ideas of multi-modal translation and relationships. In particular, my focus was on molecules, usually proteins, and their descriptions. If one can translate between the latent space of natural language descriptions of proteins, i.e., how a life science researcher might describe what a protein does, and the latent space of actual protein sequences with something called protein language models, one could describe or design sequences via simple vector retrieval. Describing proteins and designing proteins in the lab are immensely important for all sorts of life sciences, and would typically cost hundreds of thousands to millions of dollars per protein. Therefore, enabling this computationally has been a big focus of my (and many others’) work.</p>
+
+<p>In particular, I applied these ideas to protein-protein interaction systems, where I tried to find a “platonic” space of protein partners. The idea is simple and it turns out to just be (currently) a better way to do the problem. You encode each protein as a fixed-length vector, and the decision boundary lives in the vector space itself. To ask whether two proteins interact (after training), you compare vector A against vector B with whatever heuristic you like, a dot product, cosine similarity, etc. and squash the result between zero and one to get an interaction plausibility. Once you have that, the whole interactome becomes a network you can approximate by tracing in a neural network latent space: hop to nearest neighbors, walk the adjacency structure, and explore the relationships of life’s important molecules almost instantly.</p>
+
+<p>BTW, we’ve spun out a whole company to work on this and related ideas, hoping to reinvent aspects of molecular design. If it sounds interesting, check out synthyra.com!</p>
+
+<p>My wacky idea here is to try and find a platonic space for mathematics. Take a formal system, like Lean, and tokenize the components of proofs into a hierarchy: axioms, lemmas, theorems, definitions, the works. Train an embedding model with contrastive learning over them, the same family of algorithms that worked for many types of modalities, trying to place related structures close to the proofs that actually require them in a latent space, as well as unrelated ideas far away. This way, when deciding which direction to pursue to prove an idea, one could see which proof method vector, plus relevant ideas, is closest to the vectors for the definition of the problem.</p>
+
+<p>Beyond life sciences, metamathematics, and theorem proving, the PRH posits a really strong philosophical view about reality. Is there really a realm, or platonic space, where “fundamental” concepts and truths have a “true” organization? And reality is sort of a projection of that onto whatever substrate emerges from a specific set of physical laws?</p>
+
+<p>That conversation I mentioned above with Steven Strogatz was with a researcher named Michael Levin, who works on a very broad set of ideas and problems. He used to be most well known for progress studying morphogenesis (there’s actually decent overlap between his group and my PhD lab!), showing with voltage gated dyes that one really important axis of homeostasis is actually electrical regulation, and not only in neurons. During development, the colors from voltage gated dyes show a certain pattern for “eye” in a frog embryo vs. a different pattern for “arm” and so on. If you induce the pattern for the eye somewhere there shouldn’t be an eye, well, you get an extra eye. And there are voltage patterns for cancer… It’s easy to see the value here. Can you, precisely, electrically stimulate a tumor to get it to behave like normal tissue again? While this type of description is a bit reductive, it’s super super interesting stuff! Lately, Levin has been on sort of a side quest.</p>
+
+<p>Levin recently published a paper surrounding what he calls “Ingressing Minds,” which basically takes the Platonic idea much more literally than I have so far. His argument starts from something I find almost obviously true: once you define some sufficiently rich set of rules, you get an enormous amount of structure for free. Write down the axioms of a mathematical system and there are now true relationships you did not individually specify. Define the rules of a cellular automaton and there are potentially gliders, oscillators, computers, and all sorts of other objects sitting somewhere in the resulting possibility space. In biology, Levin argues that evolution may work similarly. It does not need to individually evolve every behavior an organism can perform; it can stumble into physical architectures that suddenly have access to a huge collection of useful behaviors. This is extremely compatible with how I have been thinking about mathematical proof spaces and neural network latent spaces throughout this post. Once the rules exist, the space is there to be explored.</p>
+
+<p>I think there is a very real sense in which you can call that a Platonic space. Mathematics is probably the cleanest example. If I define the axioms of Euclidean geometry, I do not then get to choose the value of pi, or decide whether some particular relationship between angles holds. Those consequences are fixed, and more generally, mathematics seems to describe possible structure, while physics describes the particular structure instantiated by our universe. Our physical laws, constants, amount and arrangement of matter, and whatever initial conditions reality began with then carve out some subset of that much larger possibility space. So I am actually pretty sympathetic to the claim that there are truths that transcend our particular physical laws. I just do not think that requires those truths to be floating around somewhere, waiting to reach into matter.</p>
+
+<p>This is where Levin loses me a little. He wants to extend the same argument from mathematical objects to minds: just as a triangle is a physical realization of a mathematical pattern that already “exists,” perhaps a brain or organism is a physical realization of a mind that already exists in some deeper Platonic space. But I am not sure we need that second move at all. Once the physical laws are fixed, and once you specify what matter exists and how it can interact, it seems to me that the possible kinds of minds are already defined in exactly the same boring way that the possible solutions to an equation are defined. There may be an unimaginably large number of them, and finding which configurations actually produce interesting cognition may be brutally difficult, but there is no extra metaphysical ingredient required. A Xenobot displaying some surprising behavior does not necessarily mean it has “accessed” a pre-existing mind any more than a cellular automaton producing a glider means the computer has reached into a Platonic realm and pulled a glider out.</p>
+
+<p>A potentially cleaner picture is that there are nested possibility spaces. Mathematics gives you the space of possible structures, and the laws of a particular universe constrain which of those structures can physically exist. The material and boundary conditions constrain that space further, and within it there is some subset of arrangements that support metabolism, self-maintenance, prediction, goals, memory, learning, and eventually whatever one wants to call minds. In that sense, minds are absolutely “already there” before evolution finds them, but only in the same sense that every theorem is already there once you write down the axioms. Evolution does not create the possibility of a mind from nothing; it happens to search the physical consequence space until a configuration of matter falls into one of the patterns where mind-like behavior emerges.</p>
+
+<p>That brings me back to neural networks, because there is a much less metaphysical version of this idea that we can actually try to build. Human thought is obviously not identical to language. Language is more like a compression scheme for moving some approximation of an idea from one mind into another. I can spend ten minutes explaining something that exists in my head as a much richer collection of relationships, intuitions, images, memories, and associations. You unpack the words on your end and reconstruct something hopefully close enough to what I meant or thought. Language is absurdly effective at this, but it is clearly not the thing itself.</p>
+
+<p>Language models nevertheless have to learn some internal organization that makes this compression useful. Whether their embeddings correspond in any deep sense to the organization of concepts in a human mind is a much harder question, and I would be very skeptical of anyone claiming that they literally do. But the PRH suggests a much more interesting and testable possibility: train enough different systems on enough different views of the same world, and perhaps some geometry is conserved. Not the exact coordinates of “apple,” or “proof,” or “beauty,” but relationships between concepts. Maybe there really is a direction that repeatedly corresponds to abstraction, another to simplicity, another to novelty, because those concepts are anchored to structures in the world and in human behavior rather than to any particular neural network.</p>
+
+<p>If that is even approximately true, then perhaps things like “interesting” and “understandable” also have learnable directions. Not perfect definitions, obviously; humans cannot even agree on them consistently. That sort of ambiguity and discourse is arguably incredibly useful. But, I think everything we currently know about representation learning makes it reasonable to expect something better than random. Give a model enough examples of proofs that mathematicians consider illuminating versus proofs they consider technically correct but useless, and I would be surprised if no statistical geometry emerged at all.</p>
+
+<p>This gives a slightly different version of my theorem-proving idea from earlier. Instead of training an AI to move through proof space only toward “valid,” give it several directions at once. Valid, novel, interesting, compressible, understandable. Connected to concepts humans already care about. Then let the theorem prover search through its enormous landscape while continually preferring trajectories that move in those directions. You would not just be asking it to find a path from conjecture to QED; you would be asking it to find a path through the parts of proof space that humans are likely to recognize as insight.</p>
+
+<p>This is, as always in this blog, very speculative, but importantly, it is a version of alignment that can be experimented with instead of only philosophized about. Mathematics is unusually nice here because the endpoint is formally checkable. Lean can tell you whether the proof is valid, while humans can supply judgments about whether the route was elegant, interesting, comprehensible, or useful. Contrastive learning could then try to organize those judgments geometrically. If the representation generalizes, you have learned something like a vector for the kind of mathematical progress we actually want, rather than merely a reward for producing more mathematics.</p>
+
+<p>Perhaps there is a broader lesson for AI hiding in that toy problem, since a lot of alignment gets framed as a battle between an increasingly capable agent and an increasingly elaborate fence around it. The system wants to do something, we write a rule telling it not to, and then we worry that a sufficiently capable optimizer will eventually find some clever route around the rule. However, there may be another class of approaches where we try to make the direction of optimization itself more compatible with the things humans value. Not merely a list of forbidden outputs, but learned representations of usefulness, comprehensibility, restraint, cooperation, and whatever other concepts survive well enough across people, models, and modalities to become robust coordinates.</p>
+
+<p>There are, of course, gigantic caveats here. A vector called “human usefulness” is not human usefulness, just as an embedding for an apple is not an apple. Optimization can exploit proxies, representations can drift, and a sufficiently capable system may learn to produce exactly the signals we associate with some concept without actually satisfying the thing we care about. The important question would be whether these directions are stable enough under optimization that systems cannot trivially route around them, and whether they remain conserved as architectures and capabilities change. Those are empirical questions, and partly ones concerning whether the PRH is “true,” and I think they are much more interesting than assuming from the outset that either perfect alignment or inevitable misalignment is possible.</p>
+
+<p>Not to mention there are a ton of irresistible questions concerning the status and scope of the PRH. For example, suppose a perfectly Platonic linearly separable arrangement of all modality manifolds exists: one that permits literal translation between any modalities that accurately represent the underlying object in reality. One obvious question is if this exists at all. If it does, what is the minimum vector size that supports this amount of information? Probably something massive in “perfection,” but you could likely approximate it to 99% effectiveness with a dramatically smaller vector, the way most things in representation learning go.</p>
+
+<p>What I find hopeful about this framing is that it does not require AI to replace human agency in order to become radically more capable. Maybe the useful endpoint is not an autonomous mathematician that disappears for a month and returns with 10,000 formally verified theorems nobody understands. Maybe it is a system that can explore a million times more mathematical territory than I can while remaining deliberately biased toward the tiny fraction of that territory that I would find interesting, useful, and comprehensible. The machine supplies the search; humans continue supplying some of the direction.</p>
+
+<p>That would bring the whole thing full circle. Once you choose the axioms, mathematical possibility is already vastly larger than anything humanity will ever traverse. Once you choose the laws of physics, there is likewise some enormous space of possible molecules, organisms, machines, and minds waiting implicitly inside those rules. Neural networks give us a strange and remarkably effective way of learning approximate maps through these spaces, so, maybe the most important thing is not simply making those maps larger or giving an AI more freedom to wander them. Maybe it is learning the directions we care about well enough that, as the machines become better explorers, they can take us somewhere we actually wanted to go.</p>
+
+</article>
+
+<div class="essay-end">
+  <a class="btn primary" href="index.html">All essays</a>
+  <a class="btn" href="../index.html">Back to home</a>
+  <a class="btn" href="https://mindsandmolecules.substack.com/p/the-geometry-of-mathematical-taste">Originally on Substack</a>
+  <a class="btn" href="https://mindsandmolecules.substack.com/subscribe">Subscribe on Substack</a>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p class="epigraph">&ldquo;Somewhere in the semantics of natural language and the ambiguity of our understanding in reality leaves truth as one of the great mysteries.&rdquo;</p>
+      <div class="foot-links">
+        <a href="https://github.com/lhallee">GitHub</a>
+        <a href="https://huggingface.co/Synthyra">Hugging Face</a>
+        <a href="https://www.linkedin.com/in/logan-hallee/">LinkedIn</a>
+        <a href="https://x.com/Logan_Hallee">X</a>
+        <a href="https://mindsandmolecules.substack.com/">Substack</a>
+        <a href="https://orcid.org/0000-0002-0426-3508">ORCID</a>
+      </div>
+    </div>
+    <p class="fine">Logan Hallee. The source of this page is on <a href="https://github.com/lhallee/lhallee.github.io">GitHub</a>.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=f6d74f15fd" defer></script>
+<script src="../assets/js/blog_labs.js?v=635d4fb260" defer></script>
+</body>
+</html>
