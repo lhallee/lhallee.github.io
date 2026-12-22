@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Minds and Molecules</title>
+    <link>https://lhallee.github.io/blog/</link>
+    <description>Essays by Logan Hallee on artificial intelligence, mathematics, selection, consciousness, and the science of proteins.</description>
+    <language>en-us</language>
+    <atom:link href="https://lhallee.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>We Are Moving Too Goddamn Fast</title>
+      <link>https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html</link>
+      <guid isPermaLink="true">https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html</guid>
+      <pubDate>Tue, 10 Nov 2026 00:34:51 +0000</pubDate>
+      <description>A doomer and an accelerationist walk into a data center.</description>
+    </item>
+    <item>
+      <title>The Geometry of Mathematical Taste</title>
+      <link>https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html</link>
+      <guid isPermaLink="true">https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html</guid>
+      <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
+      <description>What happens when machines get better at proving theorems than we are at understanding them?</description>
+    </item>
+    <item>
+      <title>Memes and the Machinery of Selection</title>
+      <link>https://lhallee.github.io/blog/memes-and-the-machinery-of-selection.html</link>
+      <guid isPermaLink="true">https://lhallee.github.io/blog/memes-and-the-machinery-of-selection.html</guid>
+      <pubDate>Thu, 04 Jun 2026 00:00:00 +0000</pubDate>
+      <description>How patterns persist, replicate, and reshape their own constraints.</description>
+    </item>
+    <item>
+      <title>How to build Conscious AGI</title>
+      <link>https://lhallee.github.io/blog/how-to-build-conscious-agi.html</link>
+      <guid isPermaLink="true">https://lhallee.github.io/blog/how-to-build-conscious-agi.html</guid>
+      <pubDate>Wed, 01 Jan 2025 00:00:00 +0000</pubDate>
+      <description>Consciousness as a signal in a network so large and interconnected that it cannot help but run back into itself.</description>
+    </item>
+  </channel>
+</rss>

@@ -8,6 +8,7 @@
 <title>Logan Hallee | Protein machine learning</title>
 <meta name="description" content="Logan Hallee builds protein language models, interaction predictors, and sequence design tools, and tests whether they learned the biology or a shortcut. Cofounder and CSO of Synthyra, affiliate research scientist at the University of Delaware, and author of Minds and Molecules.">
 <link rel="canonical" href="https://lhallee.github.io/">
+<link rel="alternate" type="application/rss+xml" title="Minds and Molecules" href="https://lhallee.github.io/blog/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Logan Hallee | Protein machine learning">
 <meta property="og:description" content="Models that learn the structure of the protein universe, and the tests that show whether they cheated. Research, open-source software, and essays.">
@@ -20,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=000ae8ff92">
+<link rel="stylesheet" href="assets/css/site.css?v=2845241ba3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +61,7 @@
       <a class="optional" href="#academic">Academic</a>
       <a class="optional" href="#about">About</a>
       <a class="optional" href="#open-source">Open source</a>
-      <a href="blog/index.html">Blog</a>
+      <a href="blog/index.html"><span class="nav-long">Minds &amp; Molecules</span><span class="nav-short">Blog</span></a>
     </nav>
   </div>
 </header>
@@ -89,9 +90,21 @@
         <a href="https://mindsandmolecules.substack.com/">Substack</a>
       </div>
     </div>
-    <figure class="structure cosmos">
-      <div class="stage"><canvas id="cosmos" role="img" aria-label="A slowly turning map of the human proteome. Thousands of points, one for each protein, are joined into a branching tree and colored by the group each protein falls in."></canvas><span class="tag" id="cosmos-tag" hidden></span><button class="reset" id="cosmos-reset" type="button" hidden aria-label="Show all groups"><i></i><b></b><span>Show all</span></button></div>
-      <figcaption>The human proteome as Synteract, my newest interaction model, arranges it. Each of 19,226 points is a protein, each branch joins two proteins the model expects to bind, and color marks 16 groups found by clustering its predictions, from <span class="key" data-group="GPCRs and olfactory receptors" style="color: rgb(103, 232, 249)">olfactory receptors</span> to <span class="key" data-group="Zinc-finger transcription factors" style="color: rgb(253, 150, 90)">zinc-finger transcription factors</span>. Hover to light up a group, click to fly to it, and drag to turn the map.</figcaption>
+    <figure class="hero-cosmos">
+      <div class="hero-cosmos-portal" role="group" tabindex="0" aria-label="The Homo sapiens proteome, 20,659 proteins drawn as a branching tree."></div>
+      <figcaption>
+        <p class="hero-cosmos-name" id="hero-cosmos-name" aria-live="polite"><em>Homo sapiens</em><span>20,659 proteins</span></p>
+        <p>Seven organisms share this page as one interactome map of 114,058 proteins, each a single point. Drag to orbit, scroll to glide through all seven proteomes, or pick a species.</p>
+        <div class="hero-chips" role="group" aria-label="Organism in the spotlight">
+          <button type="button" data-organism="homo-sapiens" aria-pressed="true" title="Homo sapiens, human"><i>H. sapiens</i></button>
+          <button type="button" data-organism="mus-musculus" aria-pressed="false" title="Mus musculus, mouse"><i>M. musculus</i></button>
+          <button type="button" data-organism="arabidopsis-thaliana" aria-pressed="false" title="Arabidopsis thaliana, thale cress"><i>A. thaliana</i></button>
+          <button type="button" data-organism="caenorhabditis-elegans" aria-pressed="false" title="Caenorhabditis elegans, roundworm"><i>C. elegans</i></button>
+          <button type="button" data-organism="drosophila-melanogaster" aria-pressed="false" title="Drosophila melanogaster, fruit fly"><i>D. melanogaster</i></button>
+          <button type="button" data-organism="saccharomyces-cerevisiae" aria-pressed="false" title="Saccharomyces cerevisiae, baker's yeast"><i>S. cerevisiae</i></button>
+          <button type="button" data-organism="escherichia-coli-k12" aria-pressed="false" title="Escherichia coli K-12"><i>E. coli</i> K-12</button>
+        </div>
+      </figcaption>
     </figure>
   </div>
 </div>
@@ -250,9 +263,9 @@
 <section id="writing">
   <div class="wrap">
     <div class="section-head">
-      <span class="label">Minds and Molecules</span>
-      <h2>The same question, one level up.</h2>
-      <p>Minds and Molecules is where I ask what structure is really out there and how a mind would find it. The essays cover science, computation, and philosophy, and they are speculative on purpose and say so.</p>
+      <span class="label">Blog</span>
+      <h2><a href="blog/index.html" style="color: inherit; text-decoration: none;">Minds and <em>Molecules</em></a></h2>
+      <p>The same question, one level up: what structure is really out there and how a mind would find it. Hosted here with interactive simulations, and mirrored on Substack.</p>
     </div>
     <div class="writing-grid reveal">
     <ul class="essays">
@@ -286,8 +299,9 @@
     </figure>
     </div>
     <div class="writing-foot">
-      <a class="btn primary" href="blog/index.html">Read all essays</a>
-      <a class="btn" href="https://mindsandmolecules.substack.com/">Subscribe on Substack</a>
+      <a class="btn primary" href="blog/index.html">Visit Minds and Molecules</a>
+      <a class="btn" href="blog/feed.xml">RSS feed</a>
+      <a class="btn" href="https://mindsandmolecules.substack.com/">Substack mirror</a>
     </div>
   </div>
 </section>
@@ -674,9 +688,9 @@
   </div>
 </footer>
 
-<script src="assets/data/universe_human.js?v=2739ac8434" defer></script>
 <script src="assets/data/complex_1yy9.js?v=3246529c0a" defer></script>
 <script src="assets/data/interactome_ecoli_human.js?v=7d2a5fd2c6" defer></script>
 <script src="assets/js/site.js?v=f6d74f15fd" defer></script>
+<script src="assets/js/canopy.js?v=c921e7e184" defer></script>
 </body>
 </html>

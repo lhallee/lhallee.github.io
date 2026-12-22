@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adju
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent; /* the root paints the page color, and the proteome canopy sits between the two */
   color: var(--soft);
   font-family: var(--sans);
   font-size: 17px;
@@ -89,21 +89,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--teal); backgrou
 .nav-links a.active { color: var(--ink); background: rgba(255, 255, 255, 0.085); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
 
 /* Hero */
-.hero { position: relative; isolation: isolate; min-height: min(100vh, 940px); display: grid; align-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -2;
-  background:
-    radial-gradient(60% 55% at 78% 38%, rgba(var(--teal-rgb), 0.13), transparent 70%),
-    radial-gradient(45% 45% at 92% 78%, rgba(var(--amber-rgb), 0.09), transparent 70%),
-    radial-gradient(50% 50% at 8% 0%, rgba(169, 156, 245, 0.08), transparent 70%);
-}
-.hero::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.5;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(75% 70% at 70% 45%, #000, transparent 75%);
-  mask-image: radial-gradient(75% 70% at 70% 45%, #000, transparent 75%);
-}
+.hero { position: relative; isolation: isolate; min-height: min(100vh, 940px); display: grid; align-items: center; overflow: hidden; }
+/* The proteome canopy shows through the open half of the hero, so the only wash is behind the words. */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(46% 50% at 6% 0%, rgba(169, 156, 245, 0.08), transparent 70%); }
 .hero-inner {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(20px, 4vw, 56px); align-items: center;
   padding-top: 112px; padding-bottom: 64px;
@@ -239,7 +227,7 @@ section { position: relative; padding: clamp(72px, 10vw, 136px) 0; border-bottom
 .card .where { grid-row: 4; align-self: end; padding-top: 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--muted); }
 
 /* Company */
-.company { background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
+.company { background: linear-gradient(180deg, rgba(14, 18, 26, 0.5), rgba(7, 9, 13, 0.12)); }
 /* The name and the thesis sit in the heading block, and the two halves of the argument sit side by side under it. */
 .company-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(28px, 5vw, 72px); align-items: start; }
 .company-grid p { margin: 0; }
@@ -270,7 +258,9 @@ section { position: relative; padding: clamp(72px, 10vw, 136px) 0; border-bottom
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--teal), var(--amber)); }
 .essay-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); padding: clamp(150px, 20vw, 230px) 0 clamp(64px, 9vw, 110px); }
 .essay-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
-.essay-hero .inner { max-width: 880px; margin: 0 auto; padding: 0 var(--gutter); }
+.essay-hero .inner { max-width: min(1040px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
+.essay-hero a.label { text-decoration: none; transition: color 0.2s; }
+.essay-hero a.label:hover { color: var(--ink); }
 .essay-hero h1 { font-size: clamp(56px, 9vw, 124px); line-height: 0.95; letter-spacing: -0.025em; margin: 22px 0 26px; }
 .essay-hero h1 em { font-style: italic; background: linear-gradient(100deg, var(--teal) 10%, #b6f5d0 55%, var(--amber) 110%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
 .essay-hero .dek { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); line-height: 1.2; color: var(--soft); max-width: 24em; margin: 0 0 30px; }
@@ -278,7 +268,7 @@ section { position: relative; padding: clamp(72px, 10vw, 136px) 0; border-bottom
 .byline img { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); }
 .byline a { color: var(--ink); }
 
-.essay-body { max-width: 720px; margin: 0 auto; padding: clamp(48px, 7vw, 88px) var(--gutter) clamp(64px, 9vw, 120px); font-family: "Newsreader", var(--serif); font-size: 21px; line-height: 1.62; color: #d5d9e1; }
+.essay-body { max-width: min(920px, 100%); margin: 0 auto; padding: clamp(48px, 7vw, 88px) var(--gutter) clamp(64px, 9vw, 120px); font-family: "Newsreader", var(--serif); font-size: clamp(18.5px, 1.35vw, 20.5px); line-height: 1.66; color: #d5d9e1; }
 .essay-body p { margin: 0 0 1.25em; }
 .essay-body h2 { font-size: clamp(36px, 4.6vw, 52px); margin: 2.1em 0 0.7em; text-wrap: balance; }
 .essay-body h2:first-child { margin-top: 0; }
@@ -287,7 +277,7 @@ section { position: relative; padding: clamp(72px, 10vw, 136px) 0; border-bottom
 .essay-body .note { font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--muted); border-left: 2px solid var(--line-strong); padding: 2px 0 2px 18px; margin: 0 0 2.4em; }
 .essay-body .pull { font-family: var(--serif); font-size: clamp(30px, 4vw, 42px); line-height: 1.14; color: var(--ink); margin: 1.5em 0; padding-left: 22px; border-left: 2px solid var(--teal); text-wrap: balance; }
 .essay-body sup { font-size: 0.6em; }
-.essay-end { max-width: 720px; margin: 0 auto; padding: 0 var(--gutter) clamp(64px, 9vw, 110px); display: flex; flex-wrap: wrap; gap: 12px; }
+.essay-end { max-width: min(920px, 100%); margin: 0 auto; padding: 0 var(--gutter) clamp(64px, 9vw, 110px); display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Writing */
 .essays { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -354,7 +344,7 @@ section { position: relative; padding: clamp(72px, 10vw, 136px) 0; border-bottom
 .facts .service i { color: var(--ink); }
 
 /* Open source, the last band of the page */
-#open-source { border-bottom: 0; overflow: hidden; background: radial-gradient(70% 420px at 22% 0%, rgba(var(--teal-rgb), 0.085), transparent 100%), radial-gradient(60% 420px at 84% 0%, rgba(var(--amber-rgb), 0.065), transparent 100%), linear-gradient(180deg, var(--bg-2), var(--bg)); }
+#open-source { border-bottom: 0; overflow: hidden; background: radial-gradient(70% 420px at 22% 0%, rgba(var(--teal-rgb), 0.085), transparent 100%), radial-gradient(60% 420px at 84% 0%, rgba(var(--amber-rgb), 0.065), transparent 100%), linear-gradient(180deg, rgba(14, 18, 26, 0.5), rgba(7, 9, 13, 0.12)); }
 #open-source::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--teal-rgb), 0.55) 30%, rgba(var(--amber-rgb), 0.5) 72%, transparent); }
 .sites-title { margin-top: clamp(36px, 5vw, 64px); }
 .sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -408,7 +398,6 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--line); }
 }
 
 @media (max-width: 820px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); padding-top: 104px; }
   .structure .stage { height: 400px; }
   .structure figcaption { text-align: left; margin-left: 0; }
   .problems { grid-template-columns: minmax(0, 1fr); }
@@ -442,21 +431,47 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--line); }
 
 @media print {
   .nav, .structure, .viz, .map { display: none; }
-  body { background: #fff; color: #000; }
+  html, body { background: #fff; color: #000; }
 }
 
 /* Second revision: protein space in the hero, the structure in the Design thread,
    the inter-actome in the Synthyra section, and the Academic work list. */
 button.btn { font-family: inherit; cursor: pointer; }
 .hero-inner > div:first-child { position: relative; z-index: 1; }
-.structure.cosmos { margin: 0 -9% 0 -34%; }
-.structure.cosmos .stage { height: clamp(440px, 74vh, 740px); }
-.structure.cosmos figcaption { margin-right: 9%; }
-.structure .tag { --hue: var(--teal-rgb); position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 9px; padding: 8px 14px 8px 12px; border-radius: 999px; background: rgba(7, 9, 13, 0.86); border: 1px solid rgba(var(--hue), 0.45); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 26px rgba(var(--hue), 0.14); white-space: nowrap; pointer-events: none; will-change: transform; contain: layout style; }
-.structure .tag i { width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--hue)); box-shadow: 0 0 10px rgb(var(--hue)); }
-.structure .tag b { font-size: 13.5px; font-weight: 500; line-height: 1.2; color: var(--ink); }
-.structure .tag span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
-.structure .tag[hidden] { display: none; }
+/* The hero's right column is an open box: the tree behind it is drawn by the page's one canvas, and
+   the box only catches the drag that turns it. It reaches from the text to the edge of the window. */
+.hero-cosmos { position: relative; min-width: 0; margin: 0; }
+.hero-cosmos-portal { height: clamp(360px, 55vh, 600px); margin: 0 calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2 + var(--gutter))) 0 0; border-radius: 28px; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.hero-cosmos-portal.held { cursor: grabbing; }
+.hero-cosmos-portal:focus-visible { outline-offset: -6px; border-radius: 28px; }
+.hero-cosmos figcaption { position: relative; margin: 14px 0 0 auto; max-width: 29em; text-align: right; font-family: var(--mono); font-size: 11.5px; line-height: 1.6; letter-spacing: 0.02em; color: #a3abba; }
+/* The tips of the tree reach down behind the caption, so it carries a soft shade of its own. */
+.hero-cosmos figcaption::before { content: ""; position: absolute; inset: -64px -80px -40px -80px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(7, 9, 13, 0.9) 0%, rgba(7, 9, 13, 0.84) 62%, transparent 100%); }
+.hero-cosmos figcaption p { margin: 0 0 14px; text-wrap: balance; }
+/* One line for every name, so the hero keeps its height when the organism changes. */
+.hero-cosmos .hero-cosmos-name { display: flex; align-items: baseline; justify-content: flex-end; gap: 12px; margin: 0 0 6px -60px; white-space: nowrap; color: var(--soft); }
+.hero-cosmos-name em { font-family: var(--serif); font-size: 25px; line-height: 1.1; letter-spacing: -0.005em; color: var(--ink); }
+/* The chips stand below the words of the left column, so their rows may reach past the caption toward them. */
+.hero-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-left: -150px; }
+.hero-chips button { --hue: var(--teal-rgb); --tail: var(--hue); display: inline-flex; align-items: center; gap: 7px; min-height: 27px; padding: 3px 11px 3px 8px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(9, 12, 17, 0.62); color: var(--soft); font-family: var(--mono); font-size: 11px; line-height: 1.4; letter-spacing: 0.01em; white-space: nowrap; cursor: pointer; transition: color 0.25s, background 0.25s, border-color 0.25s, box-shadow 0.25s; }
+.hero-chips button::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, rgb(var(--hue)) 30%, rgb(var(--tail)) 80%); }
+.hero-chips button:hover { color: var(--ink); border-color: rgba(var(--hue), 0.55); }
+.hero-chips button[aria-pressed="true"] { color: var(--ink); background: linear-gradient(120deg, rgba(var(--hue), 0.2), rgba(var(--tail), 0.14)), rgba(9, 12, 17, 0.7); border-color: rgba(var(--hue), 0.75); box-shadow: 0 0 18px rgba(var(--hue), 0.22); }
+html:not(.js) .hero-chips { display: none; }
+/* Here the pause button sits at the end of the last row, so the rows stop short of it. */
+@media (max-width: 1240px) { .hero-chips { margin-left: -200px; padding-right: 44px; } }
+@media (max-width: 999px) { .hero-chips { margin-left: -60px; } }
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); padding-top: 104px; }
+  .hero-cosmos-portal { height: min(64vh, 420px); margin: 0 calc(-1 * var(--gutter)); }
+  .hero-cosmos figcaption { max-width: 34em; margin-left: 0; text-align: left; }
+  .hero-cosmos figcaption::before { display: none; }
+  .hero-cosmos .hero-cosmos-name, .hero-chips { justify-content: flex-start; margin-left: 0; padding-right: 0; }
+  .hero-cosmos-name em { font-size: 23px; }
+  .hero-chips button { min-height: 34px; padding: 5px 13px 5px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-chips button { transition: none; } }
+@media print { .hero-cosmos { display: none; } }
 .key { cursor: help; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: currentColor; text-underline-offset: 3px; }
 
 .work.with-figure { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px 32px; align-items: center; }
@@ -516,13 +531,8 @@ a.talk:hover { text-decoration: none; border-color: rgba(var(--teal-rgb), 0.45);
 .talk .arrow { font-style: normal; font-family: var(--sans); font-size: 0.7em; color: var(--muted); transition: color 0.3s; }
 a.talk:hover .arrow { color: var(--teal); }
 
-@media (max-width: 980px) {
-  .structure.cosmos { margin: 0; }
-  .structure.cosmos figcaption { margin-right: 0; }
-}
 @media (max-width: 820px) {
   .invited-row { grid-template-columns: repeat(2, minmax(0, 300px)); }
-  .structure.cosmos .stage { height: 420px; }
   .work.with-figure { grid-template-columns: minmax(0, 1fr); }
   .structure.small .stage { height: 320px; }
 }
@@ -544,7 +554,7 @@ a.talk:hover .arrow { color: var(--teal); }
 @media (prefers-reduced-motion: reduce) { .interactome .loading { animation: none; } }
 
 /* Blog: figures in the essays, the summary box, and the archive page */
-.nav.wide .nav-inner { max-width: 860px; }
+.nav.wide .nav-inner { max-width: 960px; }
 .post-hero h1 { font-size: clamp(46px, 7.6vw, 104px); line-height: 0.98; text-wrap: balance; }
 .post-body a { text-decoration: underline; text-decoration-color: rgba(var(--teal-rgb), 0.4); text-underline-offset: 4px; overflow-wrap: anywhere; }
 .post-body a:hover { text-decoration-color: currentColor; }
@@ -552,9 +562,9 @@ a.talk:hover .arrow { color: var(--teal); }
 .post-body .tldr { margin: 0 0 2.6em; padding: 28px 32px 30px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, rgba(var(--teal-rgb), 0.07), rgba(255, 255, 255, 0.01) 55%), var(--bg-2); font-family: var(--sans); font-size: 16.5px; line-height: 1.68; color: var(--soft); }
 .post-body .tldr h2 { margin: 0 0 16px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
 .post-body .tldr p:last-child { margin-bottom: 0; }
-.essay-figure { position: relative; left: 50%; transform: translateX(-50%); width: min(980px, 100vw - 2 * var(--gutter)); margin: 2.8em 0; }
+.essay-figure { position: relative; left: 50%; transform: translateX(-50%); width: min(1100px, 100vw - 2 * var(--gutter)); margin: 2.8em 0; }
 .essay-figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
-.essay-figure figcaption { max-width: 700px; margin: 16px auto 0; font-family: var(--sans); font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.essay-figure figcaption { max-width: 880px; margin: 16px auto 0; font-family: var(--sans); font-size: 14.5px; line-height: 1.6; color: var(--muted); }
 .essay-figure figcaption b { color: var(--soft); font-weight: 500; }
 .essay-figure:first-child { margin-top: 0; }
 .essay-figure.small { width: min(480px, 100%); mix-blend-mode: screen; }
@@ -578,8 +588,13 @@ a.talk:hover .arrow { color: var(--teal); }
 .post-more { font-size: 15px; font-weight: 500; color: var(--teal); }
 .post-more .arrow { display: inline-block; transition: transform 0.3s; }
 .post:hover .post-more .arrow { transform: translateX(4px); }
+.nav-short { display: none; }
 @media (max-width: 900px) {
   .nav.wide .nav-links a { padding: 7px 9px; font-size: 13.5px; }
+}
+@media (max-width: 640px) {
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
 }
 @media (max-width: 820px) {
   .post { grid-template-columns: minmax(0, 1fr); }
@@ -592,15 +607,6 @@ a.talk:hover .arrow { color: var(--teal); }
   .essay-figure figcaption { padding: 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .post, .post-art img, .post-more .arrow { transition: none; } }
-
-/* Hero map: the chip that names the pinned group and leads back to the whole map */
-.structure .reset { --hue: var(--teal-rgb); position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 20px); padding: 8px 9px 8px 14px; border-radius: 999px; font-family: var(--sans); white-space: nowrap; cursor: pointer; color: var(--ink); background: rgba(7, 9, 13, 0.82); border: 1px solid rgba(var(--hue), 0.5); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 30px rgba(var(--hue), 0.18); animation: arrive 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); transition: background 0.2s, border-color 0.2s; }
-.structure .reset[hidden] { display: none; }
-.structure .reset:hover { background: rgba(var(--hue), 0.14); border-color: rgba(var(--hue), 0.8); }
-.structure .reset i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--hue)); box-shadow: 0 0 10px rgb(var(--hue)); }
-.structure .reset b { overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; font-weight: 500; line-height: 1.2; }
-.structure .reset span { flex: none; padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; color: rgb(var(--hue)); background: rgba(var(--hue), 0.12); }
-@keyframes arrive { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } }
 
 /* About: one selection loop at five scales */
 .hierarchy-stage { position: relative; margin: clamp(48px, 7vw, 92px) 0 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(48% 60% at 14% 100%, rgba(125, 211, 252, 0.07), transparent 100%), radial-gradient(50% 70% at 92% 0%, rgba(169, 156, 245, 0.1), transparent 100%), #07090d; box-shadow: var(--edge), var(--lift-high); }
@@ -623,7 +629,7 @@ a.talk:hover .arrow { color: var(--teal); }
 
 /* Essays: the interactive labs */
 html:not(.js) .essay-lab { display: none; }
-.essay-lab { position: relative; left: 50%; transform: translateX(-50%); width: min(980px, 100vw - 2 * var(--gutter)); margin: 2.8em 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), transparent 130px), #0b0e14; box-shadow: var(--edge), var(--lift-high); font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--soft); }
+.essay-lab { position: relative; left: 50%; transform: translateX(-50%); width: min(1100px, 100vw - 2 * var(--gutter)); margin: 2.8em 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), transparent 130px), #0b0e14; box-shadow: var(--edge), var(--lift-high); font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--soft); }
 .essay-lab::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--teal-rgb), 0.6) 28%, rgba(var(--amber-rgb), 0.55) 74%, transparent); }
 .lab-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 28px; padding: 20px 24px 18px; }
 .lab-head > div { display: grid; gap: 7px; }
@@ -653,7 +659,7 @@ html:not(.js) .essay-lab { display: none; }
 .lab-button:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
 .lab-button.primary { color: #06110f; background: linear-gradient(120deg, var(--teal), #a8f3d6); border-color: transparent; }
 .lab-button.primary:hover { box-shadow: 0 6px 28px rgba(var(--teal-rgb), 0.4); }
-.essay-lab figcaption { padding: 0 24px 22px; max-width: 800px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.essay-lab figcaption { padding: 0 24px 22px; max-width: 880px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
 @media (max-width: 760px) {
   .essay-lab { width: calc(100vw - 20px); border-radius: 16px; }
   .lab-head { flex-direction: column; align-items: stretch; padding: 18px 16px 16px; }
@@ -668,5 +674,63 @@ html:not(.js) .essay-lab { display: none; }
   .lab-buttons { margin-left: 0; }
   .essay-lab figcaption { padding: 0 16px 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .structure .reset { animation: none; } .hierarchy-stage .scale, .lab-button, .lab-slider input::-webkit-slider-thumb { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hierarchy-stage .scale, .lab-button, .lab-slider input::-webkit-slider-thumb { transition: none; } }
 @media print { .hierarchy-stage, .essay-lab { display: none; } }
+
+/* The proteome canopy behind every page. The canvas is the first thing in the body, so what is
+   positioned after it paints on top. main and footer take no z-index, because one would cut the
+   blended figures in the essays off from the page color they blend with. */
+#proteome-canopy { position: fixed; inset: 0; z-index: 0; display: block; width: 100vw; height: 100vh; pointer-events: none; contain: strict; opacity: 0; transition: opacity 0.9s ease-out; }
+/* The opacity is a ceiling: whatever piles up on the canvas, no pixel of it shows more strongly than this.
+   The script sets --hero, from 1 at the top of the home page to 0 below its hero, and it is unset elsewhere. */
+#proteome-canopy { --open: 0.92; --page: 0.42; }
+#proteome-canopy.in { opacity: calc(var(--page) + (var(--open) - var(--page)) * var(--hero, 0)); }
+#proteome-canopy.set { transition: none; }
+@media (max-width: 860px) { #proteome-canopy { --open: 0.38; --page: 0.38; } }
+#proteome-canopy.subtle { --open: 0.18; --page: 0.18; }
+main, footer { position: relative; }
+/* The scrim caps how bright the canopy can get behind the text and leaves the margins clear. */
+.canopy-scrim, .canopy-scrim::before, .canopy-scrim::after { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.canopy-scrim::before { content: ""; opacity: calc(1 - var(--hero, 0)); background: radial-gradient(ellipse 58vw 92vh at 50% 50%, rgba(7, 9, 13, 0.66) 0%, rgba(7, 9, 13, 0.6) 55%, rgba(7, 9, 13, 0.26) 84%, transparent 100%); }
+/* In the hero the shade stays behind the words on the left, and the right half is left clear. The two cross-fade. */
+.canopy-scrim::after { content: ""; opacity: var(--hero, 0); background: linear-gradient(90deg, rgba(7, 9, 13, 0.42) 0%, rgba(7, 9, 13, 0.8) 13%, rgba(7, 9, 13, 0.84) 46%, rgba(7, 9, 13, 0.62) 53%, rgba(7, 9, 13, 0.2) 60%, transparent 65%); }
+.canopy-scrim.subtle::before { background: radial-gradient(ellipse 56vw 110vh at 50% 50%, rgba(7, 9, 13, 0.4) 0%, rgba(7, 9, 13, 0.34) 58%, rgba(7, 9, 13, 0.1) 88%, transparent 100%); }
+/* On a narrow window the text runs to both edges, so the scrim does too. */
+@media (max-width: 1000px) { .canopy-scrim::before { background: rgba(7, 9, 13, 0.58); } .canopy-scrim.subtle::before { background: rgba(7, 9, 13, 0.36); } }
+@media (max-width: 860px) { .canopy-scrim::after { background: rgba(7, 9, 13, 0.3); } }
+.canopy-pill { --hue: var(--teal-rgb); position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; align-items: center; gap: 11px; padding: 7px 7px 7px 15px; border-radius: 999px; background: rgba(9, 12, 17, 0.84); border: 1px solid var(--line-strong); box-shadow: var(--edge), 0 10px 30px -8px rgba(0, 0, 0, 0.7); opacity: 0; transform: translateY(8px); transition: opacity 0.6s, transform 0.6s; }
+.canopy-pill.in { opacity: 1; transform: none; }
+.canopy-pill > i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--hue)); box-shadow: 0 0 10px rgb(var(--hue)); transition: background 0.8s, box-shadow 0.8s; }
+.canopy-next { display: grid; gap: 1px; white-space: nowrap; }
+.canopy-who { font-size: 12.5px; line-height: 1.35; color: var(--soft); font-variant-numeric: tabular-nums; }
+.canopy-who em { color: var(--ink); }
+.canopy-total { font-family: var(--mono); font-size: 10.5px; line-height: 1.35; color: var(--muted); }
+button.canopy-next { padding: 0; border: 0; background: none; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+button.canopy-next:hover .canopy-who { color: var(--ink); }
+.canopy-play { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; color: var(--soft); background: rgba(255, 255, 255, 0.07); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.canopy-play:hover { color: var(--ink); background: rgba(255, 255, 255, 0.14); }
+.canopy-pill svg { fill: currentColor; }
+.canopy-pill .go, .canopy-pill.still .stop { display: none; }
+.canopy-pill.still .go { display: inline; }
+.canopy-short { display: none; }
+/* Where the margins are too thin for the full pill it shrinks to fit beside the text, and it opens under the pointer or the keyboard. */
+@media (max-width: 1640px) {
+  .canopy-pill:not(:hover, :focus-within) { gap: 9px; padding: 4px 4px 4px 11px; }
+  .canopy-pill:not(:hover, :focus-within) .canopy-who em:not(.canopy-short), .canopy-pill:not(:hover, :focus-within) .canopy-total { display: none; }
+  .canopy-pill:not(:hover, :focus-within) .canopy-short { display: inline; }
+  .canopy-pill:not(:hover, :focus-within) .canopy-who { font-size: 11.5px; }
+}
+.canopy-pill.canopy-pill.plain { padding: 7px 15px; }
+@media (max-width: 1420px) {
+  .canopy-pill.plain { display: none; }
+  .canopy-pill:not(:hover, :focus-within) { padding: 4px; }
+  .canopy-pill:not(:hover, :focus-within) > i, .canopy-pill:not(:hover, :focus-within) .canopy-next { display: none; }
+  .canopy-pill:not(:hover, :focus-within) .canopy-play { color: rgb(var(--hue)); }
+}
+@media (max-width: 760px) {
+  .canopy-pill { right: 10px; bottom: 10px; padding: 4px; }
+  .canopy-pill > i, .canopy-pill .canopy-next { display: none; }
+  .canopy-play { width: 34px; height: 34px; color: rgb(var(--hue)); }
+}
+@media (prefers-reduced-motion: reduce) { #proteome-canopy, .canopy-pill, .canopy-pill > i { transition: none; } }
+@media print { #proteome-canopy, .canopy-scrim, .canopy-pill { display: none; } }
