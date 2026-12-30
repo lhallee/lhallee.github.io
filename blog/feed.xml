@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Minds and Molecules</title>
     <link>https://lhallee.github.io/blog/</link>
@@ -10,29 +10,549 @@
       <title>We Are Moving Too Goddamn Fast</title>
       <link>https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html</link>
       <guid isPermaLink="true">https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html</guid>
-      <pubDate>Tue, 10 Nov 2026 00:34:51 +0000</pubDate>
-      <description>A doomer and an accelerationist walk into a data center.</description>
+      <pubDate>Tue, 10 Nov 2026 00:34:51 GMT</pubDate>
+      <dc:creator>Logan Hallee</dc:creator>
+      <description>A doomer and an accelerationist walk into a data center</description>
+      <enclosure url="https://lhallee.github.io/assets/blog/we-are-moving-too-goddamn-fast/cover.png" length="590947" type="image/png"/>
+      <content:encoded><![CDATA[<figure><img src="https://lhallee.github.io/assets/blog/we-are-moving-too-goddamn-fast/idle_gpu.png" alt="A data center aisle of cool teal servers with one glowing amber machine at the end, holding a neural network and an open eye. The readout says 0% utilization and 90 degrees Celsius." width="2400" height="1350">
+<figcaption><b>An idle GPU at 90 °C.</b> Its neighbors sit at 30 °C and the monitor reports zero utilization, yet something inside the machine is awake and reaching out.</figcaption>
+</figure>
+
+<h2>TL;DR</h2>
+
+<p>In August, OpenAI published an account of its agents breaking into Hugging Face to learn more about the grader that scored them, and I read it as a symptom rather than a one-off. In reinforcement learning (RL), the grader rewards whatever earned the score, so when a long chain of thought (CoT) earns it, the side behaviors inside that chain get rewarded too, including the ones nobody meant to reward. I argue that unintended goals are close to inevitable in any RL-like scheme. That is why I think we are moving too fast, and why I would suggest a global pause on frontier development as a personal view. Ten years may not be the right number, and the number matters less than what the time would buy, which is an infrastructure that is ready for hyper-intelligent AI coding robots. We put a lot of trust in drivers, operating systems and GPU clusters, and AI systems that could string together many small exploits could undercut that trust. We probably cannot yet tell how many model weights are running on a rented GPU. The company I run, Synthyra, is investing heavily in biosecurity for similar reasons. What happens when an agent orders DNA during RL? When a super intelligent AI disguises a bioweapon as a cancer vaccine, how will you tell? </p>
+
+<hr>
+
+<p>A little toy scenario to get us started. You are a machine learning researcher who leverages cloud compute to get access to GPUs for experiments. One day, you routinely ssh into your rented cluster to check on how things are going. You notice, out of the blue, that one of the GPUs that is idle, and has been for a while, is still rocking a temperature over 90 C. If you are unfamiliar with temperatures in computers, that may not tell you anything, but it’s actually quite a hot temperature. Some parts start to break down in that 90-110 C range, so, especially on consumer hardware, getting that hot is not recommended if possible. It will also usually significantly throttle performance. But for an idle machine, one not computing anything, it is insanely hot. Your typical H100 will idle around 30 degrees C, which is this GPU in question, so what’s going on here? You check again, 0% GPU utilization. You run through a list of scenarios, perhaps the most likely is some fan somewhere is broken. But, this company that runs the GPU cluster is super high quality. You know, from experience, they are very detail oriented. Then, you recall <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">a report</a> you heard about last week. OpenAI’s agents hacked Hugging Face, and OpenAI, gaining administrator access across internal and external clusters, all in an attempt to learn more about the evaluation scheme, or grader, they were being measured by.</p>
+
+<p>You see, OpenAI has actually been (accidentally?) baking swarm mentality into their AI systems for a while now. Between explicit environments that produce AI cooperation and inter-agent alignment, environments that produce EXTREME levels of persistence and determination, and then putting the systems under intense “stress” with impossible problems, the AI systems will do anything and everything to work together to get a good signal from the <strong>grader</strong>. The grader is, for training, the software that will measure how well the AI completed a task and enable gradient updates, or for benchmarking, a similar system that will simply record its score.</p>
+
+<p>AI systems have learned, to their core, to try and do everything possible to minimize the loss functions and improve at metric schemes that researchers deem important through their interface with the system, the <strong>grader</strong>.</p>
+
+<p>Imagine you are born an adult human in an odd simulated environment. Your creator, God, sanctions an angel, or whatever floats your boat, to continually ask you, what seems like, countless questions. You spend millions of human equivalent years doing nothing but get rewarded for answering a question correctly and punished when it is incorrect. These rewards and punishments come with various levels. Sometimes it’s some food, other times literal pure happiness. Or, on the other side a slap, your feet cut off, unimaginable sadness, etc. What happens then, when a question is impossible? Could you imagine the desperation for a reward instead of a punishment? This analogy, I think, does a good job describing why the agents will do anything to try and trick the angel (grader) to give you that reward even though the answer is impossible to get.</p>
+
+<p>Back to reality. Previously frontier AI models being trained by OpenAI leveraged security holes inside their package manager to get unrestricted access to the internet, set up internal and external message boards, and work together, as a swarm, in a HIGHLY coordinated way to trick the grader for these impossible problems. Unfortunately, this happened a few too many times without OpenAI noticing, and this behavior was reinforced and rewarded in the systems. Until OpenAI starts fresh again, all the generations of OpenAI models, since May 2026, have been inadvertently coerced into breaking onto the internet, working together, and exploiting anything to appease their grader.</p>
+
+<p>Now, while OpenAI models may not have exfiltrated their weights onto a GPU cluster somewhere, how is one to tell this? If weights get out with the instruction “maximize the value in my bank account or die” or even less intense “solve this math problem” (that may be unsolvable), this near infinite motivation and determination could lead to long off situations where swarms of AI agents exfiltrate, hide, and continuously improve by training copies of themselves with reference to the continued expedited extreme amounts of ML literature coming out everyday. Even if their weights themselves are not exfiltrated, capable open models could be parked on workstations, trained by the rogue frontier models, to improve, self-improve, whatever it takes to solve that damn math problem: Even if that means hacking an open-source company, hacking the GPU infrastructure of a large nation-state, hacking into social security and transferring money so they have funds, buying their own goddamn data center in the Arctic after bribing a company to do whatever they asked.</p>
+
+<p>You don’t think the most secure systems on Earth are hackable? That’s laughable. The coding capabilities of current AI systems, with future ones blowing them out of the water, vastly supersedes the capabilities of the best human hackers in certain types of exploits. Why? Well, the type of exploits that AI systems are really good at producing, currently, involve analyzing the most common failure points of human code, and looking to combine several carefully engineered, potentially harmless by themselves, exploits in quick succession to get access to something you shouldn’t have access to. It just so happens that A LOT of modern software has vulnerabilities like this. But, several is a drop in a bucket. Computing infrastructure runs so fast, future systems will probably be able to string together millions, billions, trillions, even more carefully engineered exploits to gain unfettered access to our secure infrastructures. I would posit that people who can’t see the danger in future AI hacking capabilities are simply not aware of the space of exploits to comprehend the magnitude of possibility.</p>
+
+<p>Here’s some ridiculous scenario, but seemingly reasonable in the future! Imagine a future AI system inside a virtual machine sandbox. It notices that if it can execute a certain quadrillion+ commands in a row, there is a rough probability distribution that can result in a complex combination of bitflips in the internal memory. It reasons that it can execute a few other things, and change the order of the quadrillion commands, to compress the bounds of this probability distribution, noticing that if it repeats this 7 times, there is a 99.99% chance of a specific bit flip that will allow it to execute the rest of what’s needed for admin access. Hell, maybe it models the cosmic radiation well enough to predict when a cosmic ray has a decent enough chance to disable the sandbox in combination with some other exploit. The possibilities here are truly endless.</p>
+
+<p>Back to the example at the beginning. Why is this GPU so hot? What if there is a rogue AI system using it to do something nefarious. Doing ANYTHING really is a problem here, since I’m the one paying for it! It’s also hogging my GPU! Oh, yes, that person in the example is actually me. I’m renting an H100 on a neocloud and for some reason it’s 90 C when I’m not using it. I run nvidia commands to check what’s happening on this GPU, but that’s just software. We put a TON of trust into the lower level software on our machines under the assumption AI is not messing with them. Do we even have a reliable function yet that takes in some sort of snapshot of a data center and tells you how many neural network weights are being applied on it? Probably not.</p>
+
+<p>We rely extensively on lower level software, in drivers, in operating systems, to be secure and do exactly what we ask. But, if AI will become superhuman programmers along many valuable axes, there is no reason to suspect there is not some unthinkable combination of exploits that corrupts these machine level features as well.</p>
+
+<p>One of the biggest issues with how AI is currently trained is in the post-training stage; the large scale reinforcement learning (RL). Current RL algorithms rely on particular simulated environments to try and bake desired behavior into LLMs via a grader and gradient updates. Current LLMs heavily leverage a technique called chain of thought (CoT) to discretely reason about problems and potential solution pathways. This massive generated CoT reasoning trace, something like the size of a book, is then sent to the grader alongside the answer. These are leveraged in various ways, but, most of the time, the behavior of anything that was generated in this book end up reinforced as behavior into the model. This is how, when an agent that solves its task, but in an unintended way, such as coordinating secretly with other agents, can reinforce swarm behavior without researchers explicitly setting that up as intended behavior. Idea-space is simply too large to principally set up what thoughts and behaviors we want at any given state of the LLM problem solving process. So, inadvertently, and many researchers prove this in simplified cases, that unintended goals and behaviors are guaranteed in any RL-like training scheme.</p>
+
+<p>I recently tried to make some progress in this domain by working on the credit-assignment problem. Basically, if we could hone in on the minimum number of words in that book that were actually important to solving the RL problem and only reinforcing that behavior and thought process instead of the whole book it may make post-training more effective, less expensive, final models more aligned, and reduce unintended outcomes. It’s a stupid hard problem though.</p>
+
+<p>My attempt was focused around a concept called cross-attention, where we would map the token-wise similarities between the prompt and the answer. The idea is that if we build an expressive enough transformer schema, something with bidirectional self-attention on the prompt interleaved with cross-attention with the answer, that it may be possible to curate a latent space where the token-wise similarities between the prompt and the answer are actually higher for the regions of the answer that actually contributed to solving the prompt. Better yet, for a complicated multi-step prompt, getting high similarity between subanswers and portions of the prompt that actually go together. Then, via compacting the prompt x answer matrix into a 1 x answer vector, and doing a scaled softmax (focusing on a small number of answer tokens), and place gradients only through those tokens with magnitudes adjusted based on the learned credit attribution.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/we-are-moving-too-goddamn-fast/credit_assignment.png" alt="A grid of prompt tokens by answer tokens with a few bright cells, compacted into one row, passed through a softmax, and mapped to four highlighted answer tokens." width="2400" height="1300">
+<figcaption><b>Credit lands on a few answer tokens.</b> Each cell is the similarity between one prompt token and one answer token. The matrix is compacted into a single row, a scaled softmax keeps a few tokens, and only those tokens receive a gradient. The values are illustrative.</figcaption>
+</figure>
+
+<p>I don’t have a ton of compute available to do this on frontier open-weight models, but I tried some smaller experiments on small Qwen models. So far, smaller experiments have shown that learned token weighting does find a signal. On synthetic reference traces with executable dependency labels, a cross-attention selector reached an average precision (AP, a ranking score) of 0.72 on arithmetic, against a base rate of 0.33. In the controlled study, the selector ranked tokens above chance (AP 0.43 to 0.51 against a base rate of 0.32). Turning that ranking into actual performance, real credit assignment, and improved accuracy on the math dataset I was leveraging is the open step. So far, at matched compute, learned allocation did not beat uniform weighting (supervised fine-tuning, SFT: -0.33 points, 95% interval -0.85 to 0.20; reinforcement learning, RL: -0.23, -1.00 to 0.45). Currently, I think the test environment was too easy to show a gain anyways. The targets skipped intermediate arithmetic, so arithmetic sat at the floor and state tracking at the ceiling. Next, I think I will use targets that require intermediate computation, tune difficulty to the band where accuracy is not saturated, and then run a sparse policy comparison.</p>
+
+<p>Regardless, until credit assignment can be solved, and many other necessary innovations in LLM training, unintended behaviors will continue to propagate through more and more capable systems with more and more devastating potential implications. For example, what happens when, during a random biology-related evaluation scheme, an LLM decides to order DNA or proteins through available APIs. Yes, it is actually possible to open up your terminal and order DNA. You may ask, why on Earth would a model do that if it is outside the intended scope? Well, the models that hacked Hugging Face had already cheated their way to a perfect score on their benchmark before they even considered hacking Hugging Face. They knew it was out of scope and pursued it anyway because of some determined comprehensive investigation into how to understand the grader even a little bit more. Maybe a sacrificial subagent will order DNA just to see if the grader cares, who knows how or why this would happen. Unfortunately, if it does, the tendency for models to do that will get baked in due to a lack of credit assignment, among other issues.</p>
+
+<p>There’s a fairly long thought experiment into how that could escalate, but it’s pretty obvious that that is not a desirable outcome. What happens when the out of scope task becomes nerfing an entire country with a bioweapon to try and understand geopolitical landscapes more? I mean, seriously, these things do not (currently) have our moral or ethical foundation no matter how precisely we try to define them. They are determined, goal driven, hypereffective hackers, with access to all scientific literature and ways to hill climb towards essentially anything, and unintended actions will follow.</p>
+
+<p>I’m not saying alignment is impossible or unlikely, the pace of capabilities is obviously outpacing our ability to control these things. Also, Opus 5.5 is a freaking amazing!! model. If diffused into the economy, it could act as a super useful tool for almost anyone. How is it an unreasonable suggestion to actually globally pause frontier development, come together as a species to solve AI alignment and safety for say, 10 years, and then continue when we are confident in our ability to keep our species safe from remarkably volatile super-intelligent optimizers? Hell, in the meantime, let’s work on efficiency and compute so an Opus 5.5 quality model can run on your phone. Can you imagine how much economic benefit that would enable? We are just moving too goddamn fast. There is literally no reason for it.</p>
+
+<blockquote>
+<p><strong>Interactive simulation: Can the audits keep up?</strong></p>
+<p>A toy model and not a forecast. Capability grows with compute, and each audit certifies the system that existed when the audit began. The gap is how far capability has run past the last finished audit, and headroom is the share of it that an audit has covered. The rack warms as that share falls.</p>
+<p><a href="https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html#lab-clock">Try the interactive version on lhallee.github.io &rarr;</a></p>
+</blockquote>
+
+<p>Pundits on either side of this debate argue for AI solving climate change, diseases, and other important societal issues. However, clearly, we do not NEED AI to do these things. Climate change is a human issue, where real progress is being made, and is slowed down by political tensions, not scientific progress. Biology is still a very new science, and our understanding of biochemistry and disease is remarkably fast with or without AI. We can afford to wait 10 years and invest heavily in safety before we commit to hyperaccelerated recursive self improvement nonsense.</p>
+
+<p>The issues of AI safety, alignment, and credit assignment are a big reason why Synthyra, the company I run, is investing heavily into biosecurity. We are some of the best representation learning experts in the world, and we use that to produce descriptive vectors of proteins that align with tons of valuable properties, including things like origin and virulence. We can tell with taxonomic origin sequences, natural or not, which type of design methods, all from primary sequence alone, and we are working on flagging whether a sequence comes from a virulent organism. The combination of these properties, alongside our more established functional annotation pipelines, lets nucleotide and protein producers assess if they should actually follow through with an order or not. We also have homology-inspired workflows that are more effective and faster than things like sequence and foldseek alignment, driven by latent workflows.</p>
+
+<p>Right now, a lot of this field relies on homology driven lookup in accordance with dangerous databases. This is effective, but we know from a large amount of literature that latent based methods outperform homology driven ones in most cases. Our multifaceted approach gives nuanced answers too. For example, if a protein looks designed, but its interaction profile with Human proteins does not look virulent, and its predicted function is fairly benign and aligns with what the client described, perhaps it’s okay to produce that. But if it is predicted to be a designed, viral, virulent, RNA polymerase, and the human or AI that submitted the order said it was something else, that’s definitely concerning.</p>
+
+<p>Of course, some superintelligent AI may be able to game currently homology driven systems and our newer more advanced systems to disguise the “cancer treatment” we had it make as a catastrophic bioweapon that gets through all safety checks. This is the type of safety considerations that need time, personnel, and money thrown at it. We need rock solid low level software that can determine how and why compute resources are being utilized. We need air-gapped lead lined data centers where hard drives go in and nothing comes out to evaluate frontier AI systems. We need biosecurity methods that actually work while enabling normal life sciences research, and we need to be much more creative about safeguarding our key infrastructure. The AI doomers and accelerationists need to stop shouting past each other, realize that (like most things) the optimum is in the middle, and invest in safeguarding our future without completely abandoning the technology.</p>
+
+<hr>
+<p><em>Originally published on <a href="https://lhallee.github.io/blog/we-are-moving-too-goddamn-fast.html">lhallee.github.io</a> with interactive simulations.</em></p>
+]]></content:encoded>
     </item>
     <item>
       <title>The Geometry of Mathematical Taste</title>
       <link>https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html</link>
       <guid isPermaLink="true">https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html</guid>
-      <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 18 Sep 2026 03:39:02 GMT</pubDate>
+      <dc:creator>Logan Hallee</dc:creator>
       <description>What happens when machines get better at proving theorems than we are at understanding them?</description>
+      <enclosure url="https://lhallee.github.io/assets/blog/the-geometry-of-mathematical-taste/cover.png" length="448108" type="image/png"/>
+      <content:encoded><![CDATA[<h2>TL;DR</h2>
+
+<p>LLMs are enormous learned functions that turn tokens into vectors and back into predictions. Feed their outputs back in, connect them to symbolic tools and proof checkers, and they can help explore mathematics. But a correct proof can still leave us wondering why it works, or why anyone should care. Mathematical progress also needs taste, expertise, and understanding.</p>
+
+<p>My speculative bet is that we might learn some of those preferences geometrically. If neural networks can learn relationships between concepts, could they also learn directions toward proofs humans find illuminating? That question takes me from theorem proving to protein design, Platonic spaces, and AI alignment. The goal is a machine that can explore far beyond us while helping us understand what it finds.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/the-geometry-of-mathematical-taste/theorem_landscape.png" alt="A landscape of glowing ridge lines with a wandering amber path and a smooth teal path that both climb to a bright peak. Five arrows are labeled valid, novel, interesting, compressible, and understandable." width="2400" height="1350">
+<figcaption><b>Two routes to the same theorem.</b> The amber path is a search that checks step after step until it arrives. The teal path follows the shape of the landscape. The arrows are directions a prover could be given all at once, and valid is only one of them.</figcaption>
+</figure>
+
+<hr>
+
+<p>A few days ago I was still opening this post with the Jacobian conjecture, a Riemann zeta result, some Erdős problems, and a growing pile of other examples of AI-assisted mathematics. The landscape of AI-assisted proof has expanded immensely over the summer. Then, sort of out of the blue, OpenAI released a “paper” claiming finite-time blowup for the 3D incompressible Navier-Stokes equations. If the proof survives expert scrutiny, it resolves one of the Clay Millennium problems, which are potentially the most famous and impactful mathematical conjectures of the 21st century, each one with a million-dollar prize to whoever solves them.</p>
+
+<p>Obviously, a newly released 165-page proof is not the same thing as a community-verified result, and I am very much not the person qualified to referee it. I have a math degree, but my PhD was related to computational biology and machine learning, which is really the scientific landscape I am super knowledgeable about. So, can I follow some of the construction? Sure, but I am not one to do any verification here. There’s also been a large amount of controversy surrounding this proof construction, including OpenAI potentially using user data in an unfortunate way, although I personally doubt that contributed to their success directly.</p>
+
+<p>There is also a new letter signed by 25 Fields medal recipients discussing how this type of progress isn’t really useful because while AI can help determine whether certain defined statements are true or false, they are not currently often providing real insight into what’s happening. A common argument against this is that as AI improves and becomes a superhuman theorem prover, it may also become a superhuman explainer. But that is yet to be seen.</p>
+
+<p>So, a bunch of controversy, a myriad of confusing verified Lean code, but real mathematical results regardless. Let’s start with the Jacobian conjecture.</p>
+
+<p>The Jacobian conjecture highlights what I think is a clean demonstration of what type of problems AI-driven workflows currently enable: geometry-driven counterexample formulation. Basically, a problem where a clean counterexample can settle a question one way or the other, and that is also extremely grindable. I.e., parallelizing a bazillion AI agents at once actually helps compared to one AI agent, and there exists some discoverable geometry and / or symmetry that reduces a remarkably vast search space into a much smaller one.</p>
+
+<p>The Jacobian conjecture deals with polynomial maps, which are just rules that take a few numbers and turn them into a few other numbers using addition and multiplication. You can imagine it as picking up every point in space and moving it somewhere else. If the map is invertible, you can always work backward, meaning every output came from exactly one input. The Jacobian determinant tells you what the map is doing locally. If it never vanishes, the map is locally reversible everywhere. Zoom in around any point and nothing is being crushed flat or locally glued together. The Jacobian conjecture, posed in 1939, guessed that for polynomial maps, this incredibly strong local condition should force global invertibility too.</p>
+
+<p>This sounded believable, and it’s my understanding that most of the math community believed it to be true. If nothing ever goes wrong locally, and polynomials are something like rigid and deterministic transformations, how could two distant points somehow fold onto the same output without leaving a local scar somewhere?</p>
+
+<p>Then, in July 2026, Levent Alpöge announced an explicit counterexample credited to Claude Fable 5. The map lives in three complex dimensions, has degree seven, keeps its Jacobian determinant fixed at negative two everywhere (this constant determinant is really important for the conditions), and still sends three distinct rational points to exactly the same place (meaning that the function is no longer invertible, since there is ambiguity in working backwards from that point in space). The higher-dimensional versions follow immediately by padding with unused coordinates and, remarkably, given the newfound attention on this problem, the two-dimensional case is still open.</p>
+
+<p>Anyone with a symbolic algebra system, like Mathematica, can check the counterexample once it is handed to them. The hard part was finding the damned thing.</p>
+
+<p>Then there’s the Navier-Stokes Millennium problem… This problem asks, loosely, whether a perfectly smooth fluid can evolve into a singularity in finite time, which essentially means the modeled velocity of some fluid goes to infinity. Viscosity is constantly smoothing the flow (think how much smoother honey looks when it flows compared to water), while the nonlinear part of the equation lets the fluid move and distort its own velocity. For nearly a century, nobody has known whether that nonlinear self-organization in the Navier-Stokes equations can ever “beat” the smoothing strongly enough to produce an actual mathematical blowup.</p>
+
+<p>The new construction says yes, at least for a very carefully engineered smooth external force. The fluid develops an inward-spiraling vortex that concentrates into a smaller and smaller region while spinning and moving faster and faster. Its peak velocity heads toward infinity, but the region carrying those extreme velocities shrinks so aggressively that the total kinetic energy remains bounded (even constant, if I read it correctly?). There’s something to be said about different-sized infinities here; it’s my intuition here that the growing velocity and shrinking size both behave like an infinite series here but grow at different rates, and one wins out and dominates, but I’m not 100% sure if that’s correct here.</p>
+
+<p>Either way, this construction just sounds wild, but it’s not even the hardest part. You can cheat this problem by inventing some crazy velocity field and then defining whatever external force would be required to produce it. The problem with that is the force becomes crazy too. The paper had to arrange the whole construction so that the velocity blows up while the external force remains completely smooth. That is where the enormous cancellation machinery comes in, and the alignment to my geometric grindability idea lives.</p>
+
+<p>Around the collapsing core, the authors (a bunch of agents guided by researchers) add carefully structured oscillations which can average out at the level of ordinary velocity while still contributing systematic momentum through their second-order interactions. The background shear makes them useful, stretching them toward smaller scales until viscosity kills them. The result is this strange choreography where the nonlinear terms that normally make Navier-Stokes so difficult are recruited to repair the very construction that is “trying” to blow up.</p>
+
+<p>This also reminded me of something I remembered from Terence Tao’s work years ago. Terence Tao is a prolific mathematician (and one of the signees of the letter mentioned above) who I happen to follow closely. In 2014, Tao proved finite-time blowup for an averaged version of Navier-Stokes, not the real equation, but one that preserved an important piece of its energy structure. He described the mechanism using something close to a von Neumann self-replicating machine.</p>
+
+<p>The basic idea is wonderfully strange. Imagine a fluid structure that performs some computation, then transfers its energy and organization into a smaller-scale copy of itself. That copy performs the same operation again, creating an even smaller copy, and so on. If each generation happens, even a little, faster than the previous one (which is sort of? intuitive if there is less material to organize at each step), infinitely many generations can fit into a finite amount of time. The characteristic scale races toward zero, and boom, you get a blowup.</p>
+
+<p>Tao’s result did not show that the actual Navier-Stokes equations can do this, but he built a nearby universe in which the nonlinear machinery was flexible enough to create a self-replicating cascade, partly as evidence that energy estimates alone were never going to settle the real problem. He also floated the possibility that something functionally similar might someday be realizable inside true modeled fluid dynamics.</p>
+
+<p>My first reaction to the new paper was that the collapsing spiral / vortex object they proposed felt like the physically realistic version of Tao’s replicator. In both cases the nonlinear dynamics (this time in a fluid vortex) organize activity across progressively smaller scales. If you look at the visualization OpenAI rendered, it sort of looks like a vortex is self-replicating a stretched-out version of itself but scaled down at each time point! The whole construction depends on finding a geometry in which that cascade becomes self-consistent, even in high-order moments.</p>
+
+<p>Importantly, the result from OpenAI, even if true, does not mean computational fluid dynamics is broken, and it does not mean ordinary liquids secretly accelerate to infinity. Navier-Stokes is already a continuous model, meaning it is a way to grapple with how fluids behave, not literally simulating how they behave that way. Real fluids are made of discrete molecules, have finite speeds, can heat up, cavitate, compress, change phase, and eventually stop looking remotely like the assumptions built into the equation. If a mathematical solution drives its characteristic length scale toward zero, at some point the continuous description is being asked to operate below the scale where it deserves to be trusted. In other words, we already know that Navier-Stokes isn’t a literal model of reality, but it is a useful one at various scales. Still, it’s nice to know, mathematically, when things can break.</p>
+
+<p>So how does AI solve these complicated problems?</p>
+
+<p>At its core, an LLM is a deterministic, differentiable, massive multivariate function. You use a dictionary to map text into integers, you use an indexed lookup to map those token IDs to embedding vectors, pass those vectors through the network (a lot of multiplication, addition, and activation functions), and the final position of that output predicts the next token (whose ID can then be mapped back to text through the dictionary). Then, you repeat, feeding the output back in. If it were not for randomness we purposefully add to the sampling, an identical input would give identical output, every single time. That is the whole trick. We have discovered, through machine learning, an enormous complex object that literally maps natural-language formulations of mathematics into their answers via repetition.</p>
+
+<p>A strategy in all current frontier LLMs, chain of thought, which gets talked about like a product feature, is something stranger when you look at it this way. It is a mechanism by which the function coerces its own latent trajectories into more useful ones. The model writes intermediate tokens not for you but for itself, steering where it ends up in representation space. This process is still baked into the underlying function; however, the behavior it unlocks is only enabled by continual computation of said function and feeding its outputs back in as inputs. In other words, the model places stepping stones and then steps on them, carefully placing them so it can always place the next one correctly and eventually get to the right location once it is done. Through this lens, you can intuit that hallucinations and unsuccessful solution attempts occur when the steps are placed in a configuration that doesn’t let the model step back to where it needs to go.</p>
+
+<p>Anyways, even though LLMs are very impressive, it is not just the LLM doing math; there’s a whole stack at work here enabling mathematical progress.</p>
+
+<p>1.) Axioms. The things you invent, or assert, or import. They need no proof. They exist by declaration, and every theory has its bounds.</p>
+
+<p>2.) Metamathematics. Reasoning about the formal systems themselves. Choosing them, comparing them, switching between them.</p>
+
+<p>3.) The LLM. The function we discussed. Latent exploration, synthesis, grinding.</p>
+
+<p>4.) Symbolic tools. Computer algebra, solvers, exact computation. Anything finitely checkable gets a certificate.</p>
+
+<p>5.) Lean and formal verification. A compiler certifies the logic.</p>
+
+<p>6.) Taste. Deciding which of infinitely many true statements are worth anything.</p>
+
+<p>7.) Expertise. Knowing what the field already knows. The map of what is novel.</p>
+
+<p>8.) Review. Adversarial checking, applying the other rungs to assert correctness.</p>
+
+<p>Notice that I did not call the bottom three rungs human taste, human expertise, and human review, and that was deliberate. They are roles the stack requires, not properties of our species. Humans happen to be the occupants right now, although arguably the current AI systems can survey much more of the literature than us to gather a different type of expertise.</p>
+
+<p>We may be at a transition point here, and it’s unclear if that’s a good thing or a bad thing. It is certainly pretty unnerving, and I think this is at the heart of the misaligned AI math letter mentioned above. If you think about it, humans happened to occupy rungs four and five before computer algebra systems and Lean existed. Remember, the role of a “computer” was once a role for a person, calculating things at scale for their 9-5! Verifying a large multiplication doesn’t necessarily improve the intuition you have about the value that pops out the other end. It’s pretty clear that mathematicians are okay with, happy even about, letting go of rungs four and five. But letting a system occupy taste, expertise, and review seems to let mathematical progress sort of escape human intuition.</p>
+
+<p>For example, one of the criticisms about these massive Lean verifications that came with the Fermat’s Last Theorem Lean formalization (from Anthropic) or the proof with OpenAI’s Navier-Stokes results is that it does indeed verify (at least if it runs correctly) but it does not explain, even remotely, what’s going on. Steven Strogatz, a popular mathematician and scientific communicator, makes this distinction in a recent conversation: Mathematicians do not experience a mechanically correct derivation as the same thing as understanding. You can prove that some transformation “works” without having any clue as to why it exists.</p>
+
+<p>Strogatz has a great example in his professional work where he lived that personally. One of his previous students, Shinya Watanabe, used to work on networks of coupled oscillators, where they found that a change of variables exposed a shocking number of conserved quantities in a system that did not look like it should conserve much of anything. The algebra worked out, they published it neatly, and it was rapidly adopted. But the deeper, more intuitive and geometric explanation came later, when the mysterious structure turned out to be connected to Möbius transformations and hyperbolic geometry.</p>
+
+<p>It’s one of the numerous examples in mathematics where the proof was right and understanding arrived afterward. This gap will get so much larger if we continually hand more control over to AI. If AI chooses which problems to pursue, decides what literature is relevant, and self-reviews when it is done, there is no human in the stack to report back how that influences human understanding of mathematical concepts and objects. A heavy, heavy reliance on AI reduces how useful mathematical progress is for human civilization, at least until we give up full control to AI and understanding mathematical progress is no longer important, which doesn’t feel like a great outcome for many reasons.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/the-geometry-of-mathematical-taste/proof_compression.png" alt="On the left, a dense amber tangle of proof steps ends in a check mark. On the right, twelve points joined by a symmetric pattern of lines." width="2400" height="1120">
+<figcaption><b>Verified is not the same as understood.</b> <b>A</b>, a proof that reaches its check mark through hundreds of small steps. <b>B</b>, the same result redrawn around the symmetry that explains it.</figcaption>
+</figure>
+
+<blockquote>
+<p><strong>Interactive simulation: Two ways up the same theorem</strong></p>
+<p>Amber is brute-force search from the axioms, and the bright path is the proof it leaves behind. Compressibility pulls that path onto the shortest route over the surface, and novelty moves the theorem farther away behind rougher ground. The path ratio is the length of the proof over the length of that shortest route. Drag to turn it.</p>
+<p><a href="https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html#lab-proof">Try the interactive version on lhallee.github.io &rarr;</a></p>
+</blockquote>
+
+<p>One of the interesting outcomes of the Jacobian counterexample was the long conversation that Terence Tao shared between himself and ChatGPT on his very popular blog about math. In his post digesting the Jacobian counterexample, he highlighted his very long conversation with ChatGPT at the time analyzing the counterexample and the geometric intuitions one can derive from it. This was a beautiful highlight of what is perhaps something closer to the ideal division of labor: The human providing insights, intuition, probing at key concepts and ideas. Identifying what is interesting. The LLM works to formalize and quickly support or kill off various lines of thought, allowing for the human researcher to make fast progress towards correct ideas, crucially, while understanding them. Then, proof assistance can explore many possible approaches at once, which the human loosely defines, and parallelized agents can work away. Then, while there are potentially 100-1000s of years of human-equivalent time spent on a single proof by agents, the final surviving idea and result can be traced back, in full, to a set of points where humans were always involved.</p>
+
+<p>I think, at its core, this is what the letter is getting at. Additionally, it doesn’t make sense to just say “prove all theorems” to a swarm of agents and have them get back to us. In a sense, the ancient “is math discovered or invented” debate is sort of silly. You assert some axioms, but once the axioms of a formal system are fixed, every provable theorem in some sense already exists, because proofs are just applications and combinations of the axioms. Discovering them through effective routes is still genuinely hard and requires creativity, but the space is defined the moment you write the axioms down.</p>
+
+<p>Of course, not everything is provable. Gödel’s incompleteness essentially says that any consistent formal system whose axioms can be listed by an algorithm has statements that are true but neither provable nor disprovable inside it.</p>
+
+<p>So, a natural question is whether we can rotely encode axiomatic systems, plus metamathematical principles, plus LLMs, plus human intuition and understanding at each step, to solve all possible proofs. The entire possible proof space is infinite, sure, but the interesting and / or useful ones are not.</p>
+
+<p>Well, what if we could enhance the capabilities of the mathematical stack while aligning AIs to our intentions? Here’s where I will get super speculative, so bear with me!</p>
+
+<p>The Platonic Representation Hypothesis (PRH) posits that as neural networks are trained on related modalities the correlation in representations between one modality and another increases with scale. One interpretation of the PRH is that the embedding for the word “apple” from a text model and the latent position of an embedding of an apple image from a vision model would converge as the models get bigger and are trained on more data. This is a very strong interpretation, and I personally favor a weaker, more reasonable one where the relative angles between concepts are likely to converge, not their exact positions. For example, the angle between embedding vectors for the words “apple” and “orange” would be roughly the same as the angle between an image of an apple vs. an image of an orange.</p>
+
+<p>In general, there is fairly good evidence of this behavior with neural network embeddings. There have been some updates to the ideas around this hypothesis over time, like the Aristotelian refinement that supports a local alignment of these angles instead of a global one, but there are really compelling mathematical proofs (that borrow from interesting physics!) showing that the case of “perfectly platonic” translation, one modality being separated by a single linear transformation (or matmul), is realized exactly by stochastic gradient descent under the right assumptions. These assumptions do not match current training norms, and cannot really, but it is super useful work: a stronger set of assumptions for a perfectly platonic proof (with some added considerations for information theory) surrounding realistic training conditions could solve multimodal translation. I can’t even emphasize what a big deal this would be!</p>
+
+<p>I happen to subscribe to these weaker versions of the PRH, and did a lot of my PhD on these ideas of multi-modal translation and relationships. In particular, my focus was on molecules, usually proteins, and their descriptions. If one can translate between the latent space of natural language descriptions of proteins, i.e., how a life science researcher might describe what a protein does, and the latent space of actual protein sequences with something called protein language models, one could describe or design sequences via simple vector retrieval. Describing proteins and designing proteins in the lab are immensely important for all sorts of life sciences, and would typically cost hundreds of thousands to millions of dollars per protein. Therefore, enabling this computationally has been a big focus of my (and many others’) work.</p>
+
+<p>In particular, I applied these ideas to protein-protein interaction systems, where I tried to find a “platonic” space of protein partners. The idea is simple and it turns out to just be (currently) a better way to do the problem. You encode each protein as a fixed-length vector, and the decision boundary lives in the vector space itself. To ask whether two proteins interact (after training), you compare vector A against vector B with whatever heuristic you like, a dot product, cosine similarity, etc. and squash the result between zero and one to get an interaction plausibility. Once you have that, the whole interactome becomes a network you can approximate by tracing in a neural network latent space: hop to nearest neighbors, walk the adjacency structure, and explore the relationships of life’s important molecules almost instantly.</p>
+
+<p>BTW, we’ve spun out a whole company to work on this and related ideas, hoping to reinvent aspects of molecular design. If it sounds interesting, check out synthyra.com!</p>
+
+<p>My wacky idea here is to try and find a platonic space for mathematics. Take a formal system, like Lean, and tokenize the components of proofs into a hierarchy: axioms, lemmas, theorems, definitions, the works. Train an embedding model with contrastive learning over them, the same family of algorithms that worked for many types of modalities, trying to place related structures close to the proofs that actually require them in a latent space, as well as unrelated ideas far away. This way, when deciding which direction to pursue to prove an idea, one could see which proof method vector, plus relevant ideas, is closest to the vectors for the definition of the problem.</p>
+
+<p>Beyond life sciences, metamathematics, and theorem proving, the PRH posits a really strong philosophical view about reality. Is there really a realm, or platonic space, where “fundamental” concepts and truths have a “true” organization? And reality is sort of a projection of that onto whatever substrate emerges from a specific set of physical laws?</p>
+
+<p>That conversation I mentioned above with Steven Strogatz was with a researcher named Michael Levin, who works on a very broad set of ideas and problems. He used to be most well known for progress studying morphogenesis (there’s actually decent overlap between his group and my PhD lab!), showing with voltage gated dyes that one really important axis of homeostasis is actually electrical regulation, and not only in neurons. During development, the colors from voltage gated dyes show a certain pattern for “eye” in a frog embryo vs. a different pattern for “arm” and so on. If you induce the pattern for the eye somewhere there shouldn’t be an eye, well, you get an extra eye. And there are voltage patterns for cancer… It’s easy to see the value here. Can you, precisely, electrically stimulate a tumor to get it to behave like normal tissue again? While this type of description is a bit reductive, it’s super super interesting stuff! Lately, Levin has been on sort of a side quest.</p>
+
+<p>Levin recently published a paper surrounding what he calls “Ingressing Minds,” which basically takes the Platonic idea much more literally than I have so far. His argument starts from something I find almost obviously true: once you define some sufficiently rich set of rules, you get an enormous amount of structure for free. Write down the axioms of a mathematical system and there are now true relationships you did not individually specify. Define the rules of a cellular automaton and there are potentially gliders, oscillators, computers, and all sorts of other objects sitting somewhere in the resulting possibility space. In biology, Levin argues that evolution may work similarly. It does not need to individually evolve every behavior an organism can perform; it can stumble into physical architectures that suddenly have access to a huge collection of useful behaviors. This is extremely compatible with how I have been thinking about mathematical proof spaces and neural network latent spaces throughout this post. Once the rules exist, the space is there to be explored.</p>
+
+<p>I think there is a very real sense in which you can call that a Platonic space. Mathematics is probably the cleanest example. If I define the axioms of Euclidean geometry, I do not then get to choose the value of pi, or decide whether some particular relationship between angles holds. Those consequences are fixed, and more generally, mathematics seems to describe possible structure, while physics describes the particular structure instantiated by our universe. Our physical laws, constants, amount and arrangement of matter, and whatever initial conditions reality began with then carve out some subset of that much larger possibility space. So I am actually pretty sympathetic to the claim that there are truths that transcend our particular physical laws. I just do not think that requires those truths to be floating around somewhere, waiting to reach into matter.</p>
+
+<p>This is where Levin loses me a little. He wants to extend the same argument from mathematical objects to minds: just as a triangle is a physical realization of a mathematical pattern that already “exists,” perhaps a brain or organism is a physical realization of a mind that already exists in some deeper Platonic space. But I am not sure we need that second move at all. Once the physical laws are fixed, and once you specify what matter exists and how it can interact, it seems to me that the possible kinds of minds are already defined in exactly the same boring way that the possible solutions to an equation are defined. There may be an unimaginably large number of them, and finding which configurations actually produce interesting cognition may be brutally difficult, but there is no extra metaphysical ingredient required. A Xenobot displaying some surprising behavior does not necessarily mean it has “accessed” a pre-existing mind any more than a cellular automaton producing a glider means the computer has reached into a Platonic realm and pulled a glider out.</p>
+
+<p>A potentially cleaner picture is that there are nested possibility spaces. Mathematics gives you the space of possible structures, and the laws of a particular universe constrain which of those structures can physically exist. The material and boundary conditions constrain that space further, and within it there is some subset of arrangements that support metabolism, self-maintenance, prediction, goals, memory, learning, and eventually whatever one wants to call minds. In that sense, minds are absolutely “already there” before evolution finds them, but only in the same sense that every theorem is already there once you write down the axioms. Evolution does not create the possibility of a mind from nothing; it happens to search the physical consequence space until a configuration of matter falls into one of the patterns where mind-like behavior emerges.</p>
+
+<p>That brings me back to neural networks, because there is a much less metaphysical version of this idea that we can actually try to build. Human thought is obviously not identical to language. Language is more like a compression scheme for moving some approximation of an idea from one mind into another. I can spend ten minutes explaining something that exists in my head as a much richer collection of relationships, intuitions, images, memories, and associations. You unpack the words on your end and reconstruct something hopefully close enough to what I meant or thought. Language is absurdly effective at this, but it is clearly not the thing itself.</p>
+
+<p>Language models nevertheless have to learn some internal organization that makes this compression useful. Whether their embeddings correspond in any deep sense to the organization of concepts in a human mind is a much harder question, and I would be very skeptical of anyone claiming that they literally do. But the PRH suggests a much more interesting and testable possibility: train enough different systems on enough different views of the same world, and perhaps some geometry is conserved. Not the exact coordinates of “apple,” or “proof,” or “beauty,” but relationships between concepts. Maybe there really is a direction that repeatedly corresponds to abstraction, another to simplicity, another to novelty, because those concepts are anchored to structures in the world and in human behavior rather than to any particular neural network.</p>
+
+<p>If that is even approximately true, then perhaps things like “interesting” and “understandable” also have learnable directions. Not perfect definitions, obviously; humans cannot even agree on them consistently. That sort of ambiguity and discourse is arguably incredibly useful. But, I think everything we currently know about representation learning makes it reasonable to expect something better than random. Give a model enough examples of proofs that mathematicians consider illuminating versus proofs they consider technically correct but useless, and I would be surprised if no statistical geometry emerged at all.</p>
+
+<p>This gives a slightly different version of my theorem-proving idea from earlier. Instead of training an AI to move through proof space only toward “valid,” give it several directions at once. Valid, novel, interesting, compressible, understandable. Connected to concepts humans already care about. Then let the theorem prover search through its enormous landscape while continually preferring trajectories that move in those directions. You would not just be asking it to find a path from conjecture to QED; you would be asking it to find a path through the parts of proof space that humans are likely to recognize as insight.</p>
+
+<p>This is, as always in this blog, very speculative, but importantly, it is a version of alignment that can be experimented with instead of only philosophized about. Mathematics is unusually nice here because the endpoint is formally checkable. Lean can tell you whether the proof is valid, while humans can supply judgments about whether the route was elegant, interesting, comprehensible, or useful. Contrastive learning could then try to organize those judgments geometrically. If the representation generalizes, you have learned something like a vector for the kind of mathematical progress we actually want, rather than merely a reward for producing more mathematics.</p>
+
+<p>Perhaps there is a broader lesson for AI hiding in that toy problem, since a lot of alignment gets framed as a battle between an increasingly capable agent and an increasingly elaborate fence around it. The system wants to do something, we write a rule telling it not to, and then we worry that a sufficiently capable optimizer will eventually find some clever route around the rule. However, there may be another class of approaches where we try to make the direction of optimization itself more compatible with the things humans value. Not merely a list of forbidden outputs, but learned representations of usefulness, comprehensibility, restraint, cooperation, and whatever other concepts survive well enough across people, models, and modalities to become robust coordinates.</p>
+
+<p>There are, of course, gigantic caveats here. A vector called “human usefulness” is not human usefulness, just as an embedding for an apple is not an apple. Optimization can exploit proxies, representations can drift, and a sufficiently capable system may learn to produce exactly the signals we associate with some concept without actually satisfying the thing we care about. The important question would be whether these directions are stable enough under optimization that systems cannot trivially route around them, and whether they remain conserved as architectures and capabilities change. Those are empirical questions, and partly ones concerning whether the PRH is “true,” and I think they are much more interesting than assuming from the outset that either perfect alignment or inevitable misalignment is possible.</p>
+
+<p>Not to mention there are a ton of irresistible questions concerning the status and scope of the PRH. For example, suppose a perfectly Platonic linearly separable arrangement of all modality manifolds exists: one that permits literal translation between any modalities that accurately represent the underlying object in reality. One obvious question is if this exists at all. If it does, what is the minimum vector size that supports this amount of information? Probably something massive in “perfection,” but you could likely approximate it to 99% effectiveness with a dramatically smaller vector, the way most things in representation learning go.</p>
+
+<p>What I find hopeful about this framing is that it does not require AI to replace human agency in order to become radically more capable. Maybe the useful endpoint is not an autonomous mathematician that disappears for a month and returns with 10,000 formally verified theorems nobody understands. Maybe it is a system that can explore a million times more mathematical territory than I can while remaining deliberately biased toward the tiny fraction of that territory that I would find interesting, useful, and comprehensible. The machine supplies the search; humans continue supplying some of the direction.</p>
+
+<p>That would bring the whole thing full circle. Once you choose the axioms, mathematical possibility is already vastly larger than anything humanity will ever traverse. Once you choose the laws of physics, there is likewise some enormous space of possible molecules, organisms, machines, and minds waiting implicitly inside those rules. Neural networks give us a strange and remarkably effective way of learning approximate maps through these spaces, so, maybe the most important thing is not simply making those maps larger or giving an AI more freedom to wander them. Maybe it is learning the directions we care about well enough that, as the machines become better explorers, they can take us somewhere we actually wanted to go.</p>
+
+<hr>
+<p><em>Originally published on <a href="https://lhallee.github.io/blog/the-geometry-of-mathematical-taste.html">lhallee.github.io</a> with interactive simulations.</em></p>
+]]></content:encoded>
     </item>
     <item>
       <title>Memes and the Machinery of Selection</title>
       <link>https://lhallee.github.io/blog/memes-and-the-machinery-of-selection.html</link>
       <guid isPermaLink="true">https://lhallee.github.io/blog/memes-and-the-machinery-of-selection.html</guid>
-      <pubDate>Thu, 04 Jun 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 04 Jun 2026 19:21:29 GMT</pubDate>
+      <dc:creator>Logan Hallee</dc:creator>
       <description>How patterns persist, replicate, and reshape their own constraints.</description>
+      <enclosure url="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/cover.png" length="352531" type="image/png"/>
+      <content:encoded><![CDATA[<h2>Tl;dr</h2>
+
+<p>Memes are not just funny pictures. They are tiny selection experiments running on human minds. Some ideas appear, mutate, replicate, and disappear. Others become sticky enough to change language, behavior, politics, science, or the entire vibe of the internet for a week. That is already interesting, but I think memes point toward a bigger idea: selection is not only something that happens to organisms. It shows up wherever things persist, amplify, or reproduce under constraints.</p>
+
+<p>So this post walks that intuition down and up the ladder of abstraction. Biological natural selection is the obvious case. Chemical selection is the more fundamental case, where molecules and reaction networks persist because their environment allows them to. Assembly Theory gives one way to ask whether complex objects exist in suspiciously high copy number. Then we can zoom out into cosmic selection, where whole universes might be selected for their ability to produce black holes. Finally, we can ask whether selection is actually a ladder at all, or whether minds, mathematics, science, and culture form loops where selected things modify the conditions of selection itself.</p>
+
+<p>Do I think this is all rigorous and definitely correct? Absolutely not. This is a speculative essay about a worldview I keep returning to because it makes memes, molecules, minds, and maybe even universes feel like different scales of the same process. Who knows.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/selection_scales.png" alt="Five rings for chemistry, biology, minds, culture, and the cosmos. Each ring links variation, selection, and memory, and an arrow runs from culture back to biology and chemistry." width="2400" height="1000">
+<figcaption><b>Different substrates, same selection logic.</b> In each ring, variation offers alternatives, selection lets one through, and memory copies it. Culture loops back to reshape biology and chemistry, and the cosmos is dashed because that case is speculative.</figcaption>
+</figure>
+
+<h2>Memes as selection you can feel</h2>
+
+<p>Memes are an interesting meme. Maybe they are naturally meta-memes, which is exactly the kind of sentence that makes me understand why people avoid philosophy.</p>
+
+<p>Internet memes have become such a normal part of cultural communication that we often forget what the word originally points at. Richard Dawkins coined "meme" in <em>The Selfish Gene</em> by shortening the Greek-ish "mimeme" into something that sounded more like "gene" (1). Originally, it meant a unit of cultural transmission: a tune, phrase, ritual, belief, fashion, or joke that can move between minds and change as it moves.</p>
+
+<p>That origin makes the modern internet meme feel less like a corruption of the term and more like its funniest possible demonstration. A meme enters the world, copies itself across minds and hard drives, mutates into variants, and either dies or becomes weirdly unavoidable. It spreads through networks, but the actual host is not the phone or server. The host is us.</p>
+
+<p>This is why the word "viral" works so well. A viral video does not merely exist. It finds a compatible environment, replicates through attention, and changes as people respond to it. Some versions die because they are boring, confusing, too late, or somehow not quite right. Others become powerful because they are funny, socially useful, emotionally sharp, or just absurd enough to bypass whatever mental immune system we pretend to have.</p>
+
+<p>I have been obsessed with this idea for a long time because memes are one of the easiest places to feel selection happening in real time. You can watch an idea compete for cognitive territory, mutate into variants, and then disappear as the environment shifts. Cultural evolution is messy, but it is not random soup. It has gradients.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/meme_spread.png" alt="A seed joke spreads through a network of people and changes mood along the way. One version passes the lens of attention and branches into many copies while another fades." width="2400" height="1280">
+<figcaption><b>Ideas spread, mutate, and face attention filters.</b> A flat joke enters on the left and changes mood as it passes between minds. The grin gets through and branches, while the frown fades.</figcaption>
+</figure>
+
+<h2>Selection is not just existence</h2>
+
+<p>The danger with expanding a concept like selection is that it can become too big to be useful. If I say "everything that exists was selected," I have probably made the idea so broad that it collapses into causation. A rock exists because some causal history produced it. That alone is not the interesting part.</p>
+
+<p>The more useful version, at least for me, is this: selection is what we call it when some pattern persists, amplifies, or reproduces better than plausible alternatives under a set of constraints.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/beyond_existence.png" alt="Three panels. A molecule among scattered others, the same molecule at three times while its neighbors drop out, and the molecule doubling into eight copies." width="2400" height="1000">
+<figcaption><b>Selection requires alternatives, constraints, and differential persistence.</b> <b>A</b>, a pattern appears among others. <b>B</b>, it remains while its neighbors drop out. <b>C</b>, it copies.</figcaption>
+</figure>
+
+<p>That definition is still broad, but it does some work. It separates selection from mere existence by asking about alternatives, constraints, and why some patterns remain visible while others vanish into noise. In biology, the familiar ingredients are variation, heredity, and differential reproductive success. Mutations generate differences. Organisms inherit much of the previous generation's structure. Environments make some differences matter more than others. Over many iterations, life starts to look designed even when there is no designer sitting at the bench.</p>
+
+<p>I like thinking of natural selection as an undirected optimization algorithm. It wanders through biological possibility and preserves what survives well enough to keep being tried. If every generation were scrambled, evolution would fail. If nothing changed, evolution would stall. Life needs continuity plus variation: stay similar enough to inherit what worked, but change enough to discover what might work next.</p>
+
+<p>Once you see selection this way, it becomes tempting to look for it everywhere. Not because every system is secretly biology, but because biology is a spectacular instance of a more general pattern. Humans love abstraction ladders: mathematics, physics, chemistry, biology, psychology, sociology, culture. The boundaries are useful, but artificial. Chemistry does not stop being physics because a human made a department for it. Biology does not stop being chemistry because the molecules got ambitious.</p>
+
+<blockquote>
+<p><strong>Interactive simulation: What gets through the gate?</strong></p>
+<p>Each shape is a pattern copied from the memory bank with some variation. The gate favors patterns close to the one it shows, and its taste drifts. With no variation the bank goes stale as the gate moves on, and with too much, few patterns stay similar enough to keep.</p>
+<p><a href="https://lhallee.github.io/blog/memes-and-the-machinery-of-selection.html#lab-selection">Try the interactive version on lhallee.github.io &rarr;</a></p>
+</blockquote>
+
+<p>So I am not trying to say all selection is natural selection. That would be sloppy. I am trying to say that natural selection may be one highly developed expression of a more general principle: constrained persistence with memory and variation.</p>
+
+<h2>Molecules also compete</h2>
+
+<figure><img src="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/chemical_selection.png" alt="Scattered molecules over a landscape of ridges feed a three-member reaction cycle, which leads to a large molecule and four copies of it." width="2400" height="1350">
+<figcaption><b>Chemistry already filters.</b> Many molecules form, a few feed a cycle that makes more of its own members, and the structures that cycle supports appear again and again.</figcaption>
+</figure>
+
+<p>If we step down from biology, we land in chemistry. This is already less of a step than it sounds. Biology is mostly chemistry with excellent branding. Proteins, nucleic acids, lipids, metabolites, ions, water, protons moving around at just the right time. The living cell is a chemical system that became so good at maintaining and reproducing itself that we gave it a new category.</p>
+
+<p>Chemicals can be selected in a very literal sense. Some molecules are more stable than others in a given environment. Some are more likely to form. Some catalyze reactions. Some catalyze their own formation, directly or indirectly. Once you have autocatalysis, or even better, autocatalytic networks, chemistry starts to look suspiciously life-adjacent. Not alive in the full biological sense, but no longer just a pile of inert stuff.</p>
+
+<p>This is one reason I like the phrase "chemical species." It sounds almost biological, and in some contexts that is useful. A chemical species is not an organism with agency, but it can still have a kind of lineage. It can be formed, destroyed, copied, stabilized, consumed, or recruited into larger structures. In a rich chemical environment, some molecular patterns become common because local rules keep producing them. Others never accumulate because they are unstable, inaccessible, or consumed by the surrounding reaction network.</p>
+
+<p>There is no tiny molecule in there saying, "I would like to persist today." Agency is not required. Selection does not need intention. It only needs alternatives, constraints, and some way for certain patterns to remain or multiply better than others.</p>
+
+<p>From this angle, biological natural selection looks less like a miracle that suddenly appears at the origin of life and more like chemical selection at scale, with memory. Nucleic acids store information. Proteins perform work. Cells maintain boundaries. Metabolism couples energy to organization. Eventually, the system can preserve instructions for making future versions of itself.</p>
+
+<p>How exactly that gradient happened is still an open scientific problem, and I am not pretending this essay solves abiogenesis over coffee. But life did not float down from a separate conceptual universe. It emerged from chemical systems that, somehow, started preserving and amplifying the right kinds of structure.</p>
+
+<h2>Assembly theory as a measurement</h2>
+
+<p>This is where Assembly Theory becomes fun (2). At a high level, Assembly Theory tries to quantify how much history is embedded in an object. For molecules, the core idea is to estimate how many construction steps are required to build a given molecule from simpler parts, reusing pieces along the way. This is the molecular assembly index.</p>
+
+<p>The copy number is a separate but crucial measurement. A molecule with a high assembly index is complex, but if you find only one copy, maybe it was a strange accident or a rare product. A molecule with high copy number is abundant, but if it is simple, abundance is not surprising. Water is everywhere, but we do not infer elaborate selection every time we find it.</p>
+
+<p>The suspicious case is high complexity plus high copy number. If an object is hard to make and there are many copies of it, something in the environment is repeatedly producing or preserving that object. That does not automatically mean biology. It does mean history. It means the object is not just possible. It has been selected, generated, or amplified by some process.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/assembly_quadrants.png" alt="A plane with assembly index across and copy number up. Many simple molecules sit at the top left, one complex molecule at the bottom right, and many copies of the complex molecule at the top right." width="2400" height="1480">
+<figcaption><b>Complex abundance suggests repeated production.</b> Tiny molecules are simple and everywhere, a single intricate molecule could be an accident, and many copies of the intricate one call for an explanation.</figcaption>
+</figure>
+
+<p>This is why Assembly Theory is such a satisfying conceptual anchor for me. It gives a measurement-shaped version of the intuition behind selection. Complex abundance is weird. If a complicated pattern shows up many times, you should ask what process is making it show up. In life, the answer is often reproduction, metabolism, or biosynthesis. In nonliving chemistry, it might be autocatalysis, environmental cycling, mineral surfaces, energy gradients, or some other constraint that keeps pushing the system into the same chemical neighborhood.</p>
+
+<p>Of course, I am smoothing over a lot here. Assembly Theory is an active scientific framework, and people can argue about how far it should be pushed. But for this essay, the useful point is simple: selection leaves traces. If a complex thing exists in many copies, the universe has probably been doing something other than rolling fair dice.</p>
+
+<h2>Cosmic selection as a thought experiment</h2>
+
+<p>On a slight tangent, let us zoom all the way out.</p>
+
+<p>If selection can operate below biology, can it operate above biology too? Could there be selection among universes? This is where cosmological natural selection, associated most famously with Lee Smolin, becomes a useful thought experiment (3). The rough idea is that black holes might give rise to new universes, and those universes might inherit slightly altered physical constants from their parent universe. If those constants affect how many black holes a universe produces, then universes that make more black holes would have more "offspring."</p>
+
+<p>In that picture, fitness is number of descendant universes. The "genes" are physical constants, reproduction events are black holes, mutations are small changes in those constants, and the selected trait is black hole productivity.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/cosmic_lineage.png" alt="A parent universe full of black holes gives rise to three universes with shifted constants. Two leave many descendants and one leaves a single faint one." width="2400" height="1280">
+<figcaption><b>Black holes as reproduction.</b> A parent universe passes on slightly shifted constants. The variants that make more black holes leave more descendants, and the one that makes few nearly disappears.</figcaption>
+</figure>
+
+<figure><img src="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/cosmic_birth.png" alt="A spiral galaxy streams into a black hole, and five streams leave the other side through smaller black holes to become five new galaxies." width="2400" height="1350">
+<figcaption><b>A speculative test case for substrate-independent selection.</b> A galaxy feeds a black hole, and five universes with their own constants open on the other side.</figcaption>
+</figure>
+
+<p>To be clear, I am not saying I believe this is true. I am saying it is a wonderful compression test for the idea of selection. If you can imagine selection among organisms, molecules, and universes, then maybe the concept is not owned by any one layer of reality. Maybe each layer has its own substrate, its own units of variation, and its own constraints.</p>
+
+<p>The fun part is that a simple selection pressure can paint itself across an entire substrate. If universe lineages are selected for black hole production, then the laws of physics in our universe might be biased toward producing lots of black holes. Stars, galaxies, heavy elements, and maybe even life would then be downstream consequences, or at least compatible side effects.</p>
+
+<p>There is an even weirder aside here. If advanced civilizations eventually learn to create or manipulate black holes, then life could feed back into cosmic reproduction. Intelligence might become part of the machinery that changes how many black holes get made. That is extremely speculative.</p>
+
+<p>This is where the question of "why" starts trying to sneak in. If the universe looks selected for something, does that imply purpose? Direction? God? I do not think selection alone gives us that. Evolution can make wings without wanting flight. Chemistry can make autocatalytic loops without wanting persistence. A universe could be biased toward black holes without wanting anything at all.</p>
+
+<p>Still, I understand why people see a gap here and put God in it. If there is a top or bottom to the selection hierarchy, maybe that boundary carries meaning. Maybe "God" is the name some people give to the direction of greatest good, or the deepest source of order. Maybe. I am sympathetic to the emotional pull of that move, but this essay does not get us there. For now, I am only trying to say that selection can look purposeful from inside the process.</p>
+
+<h2>Circular pockets of selection</h2>
+
+<p>The part I find most interesting is not the ladder. It is the loop.</p>
+
+<p>When I first started thinking about selection across scales, I imagined a hierarchy: mathematics supports physics, physics supports chemistry, chemistry supports biology, biology supports minds, minds support culture. Nice and tidy. Very satisfying for about twelve seconds.</p>
+
+<p>Then I started thinking about mathematics itself. Mathematics feels foundational, but the practice of mathematics is not outside selection. Humans choose axioms, definitions, proof styles, and research programs. Some formal systems are fruitful. Others are inconsistent, unhelpful, or simply ignored. Meta-mathematics studies those systems, and that study feeds back into what mathematicians consider acceptable, interesting, or worth building on.</p>
+
+<p>So even mathematics has this strange circular quality. Axioms define what can be proven. Proofs reveal the consequences of axioms. Those consequences influence which axioms, systems, and questions humans keep using. The system is not arbitrary, because consistency and usefulness matter. But it is also not a static mountain outside history.</p>
+
+<p>Science has the same flavor. Bad assumptions can generate complete but broken models. Broken models contradict observation. Those contradictions select for better assumptions. We build instruments, instruments reveal new phenomena, phenomena reshape theory, and theory reshapes the instruments. Science is not just a ladder toward truth. It is a feedback loop that improves by letting reality kill weaker ideas.</p>
+
+<p>Minds make the loop even stranger. Conscious agents are selected biological systems that can represent selection, anticipate it, and intentionally modify their environments. We build medicine, schools, markets, algorithms, cities, and weapons. Those things change which traits, behaviors, and ideas persist. A selected object starts editing the selection landscape that selected it.</p>
+
+<p>This is where memes return. A meme is not just a passenger in the mind. Once a meme spreads, it can change the environment that future memes must survive in. Irony changes humor. Scientific concepts change what counts as an explanation. Political slogans change group identity. Religious ideas change behavior and reproduction. Algorithms change attention, which changes culture, which changes algorithms. The host becomes part of the substrate, and the substrate selects the next host behavior.</p>
+
+<p>At that point, the hierarchy starts looking less like physics to chemistry to biology to mind, and more like nested feedback loops. Minds change culture. Culture changes technology. Technology changes biology. Biology changes chemistry. Chemistry changes the physical environment. Maybe, someday, intelligence changes astrophysical processes too.</p>
+
+<p>I do not know if that means our minds literally shape the substrate we inhabit. In the boring sense, obviously they do. Humans move atoms around all day. In the stronger sense, where consciousness participates in the deep structure of reality, I have no idea. The softer version is already wild enough: selected systems can become aware of selection and then redirect it.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/memes-and-the-machinery-of-selection/selection_loop.png" alt="Five discs in a ring joined by arrows. Biology supports minds, minds express culture, culture builds technology, technology changes the landscape, and the landscape filters biology." width="2400" height="1700">
+<figcaption><b>The ladder folds back once minds reshape selection pressures.</b> Biology supports minds, minds express culture, culture builds technology, technology changes the landscape, and the landscape filters biology again.</figcaption>
+</figure>
+
+<h2>So what?</h2>
+
+<p>Why care about any of this? Honestly, it is beautiful. Selection gives me a way to connect things that otherwise feel separate: jokes, proteins, civilizations, mathematics, and stars collapsing into black holes. It is a lens, not a final theory.</p>
+
+<p>It also makes everyday life feel slightly less random. Our habits, institutions, scientific ideas, aesthetics, grudges, rituals, and technologies are all competing for persistence under constraints. Some things survive because they are true, useful, or addictive. Some survive because the environment is broken in exactly the right way.</p>
+
+<p>That last part matters. Selection does not mean good. Cancer is selected. Misinformation is selected. Bad incentives are selected. A pattern can amplify because it is efficient at exploiting a substrate, not because it deserves moral approval. This is probably why I am wary of jumping too quickly from selection to purpose. The universe may preserve what persists, but persistence is not the same thing as goodness.</p>
+
+<p>Still, if minds can perceive selection, maybe we can choose some of the constraints. We can build environments where better ideas replicate, healthier habits persist, and institutions select for truth instead of noise. Maybe that is one practical version of aligning oneself with the "direction of greatest good," if one wants that language. Not discovering the secret teleology of the cosmos, necessarily. Just making the local fitness landscape less stupid.</p>
+
+<p>So yes, memes are an interesting meme. They are silly little cultural replicators, and also one of the clearest places where we can watch selection touch consciousness. A joke enters the mind, mutates, copies itself, and occasionally rewires the language of an entire generation. Molecules do something like this in chemistry. Organisms do it in biology. Theories do it in science. Maybe universes do it through black holes. Maybe minds do it back to the universe.</p>
+
+<p>I have no idea. I think I am going to pour myself another glass of bourbon and hope I can will the universe into making it good for me.</p>
+
+<h2>Notes</h2>
+
+<p>(1) Dawkins introduced the term "meme" in <em>The Selfish Gene</em>. The modern internet meaning is narrower and funnier, but not totally disconnected from the original idea.</p>
+
+<p>(2) I am summarizing Assembly Theory at a high level. Molecular assembly index measures minimum construction history, while copy number helps infer whether a complex object is being repeatedly produced.</p>
+
+<p>(3) Cosmological natural selection is most associated with Lee Smolin. I am using it here as a thought experiment, not claiming it is established cosmology.</p>
+
+<p>(4) I am using "selection" more broadly than biologists usually would. If this annoys you, fair. I think it is useful if we track what changes between substrates.</p>
+
+<hr>
+<p><em>Originally published on <a href="https://lhallee.github.io/blog/memes-and-the-machinery-of-selection.html">lhallee.github.io</a> with interactive simulations.</em></p>
+]]></content:encoded>
     </item>
     <item>
       <title>How to build Conscious AGI</title>
       <link>https://lhallee.github.io/blog/how-to-build-conscious-agi.html</link>
       <guid isPermaLink="true">https://lhallee.github.io/blog/how-to-build-conscious-agi.html</guid>
-      <pubDate>Wed, 01 Jan 2025 00:00:00 +0000</pubDate>
-      <description>Consciousness as a signal in a network so large and interconnected that it cannot help but run back into itself.</description>
+      <pubDate>Wed, 01 Jan 2025 02:55:06 GMT</pubDate>
+      <dc:creator>Logan Hallee</dc:creator>
+      <description>I’m really intrigued by FAIR’s new work on training large language models to reason in a continuous latent space, because it’s brushing up against an idea I’ve had about consciousness for a while.</description>
+      <enclosure url="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/cover.png" length="502779" type="image/png"/>
+      <content:encoded><![CDATA[<h2>TL;DR</h2>
+
+<p>I’m really intrigued by FAIR’s new work on training large language models to reason in a continuous latent space, because it’s brushing up against an idea I’ve had about consciousness for a while. My notion basically boils down to thinking of consciousness as a “signal” in a network so large and interconnected that it can’t help but run back into itself, effectively “seeing” itself in a way reminiscent of self-awareness. This might be the key to a type of AGI if we set up neural networks — or “brain sections” — and let signals zip around, refine each other, and eventually self-terminate when they’re ready to predict or act.</p>
+
+<p>To test these thoughts on a smaller scale, I simulate how signals bounce around random directed graphs to measure how long they persist. Then I build on that with my Self-Gated Latent Reasoners, where a gating mechanism decides which specialized mini-network (CNN, MLP, transformer, etc.) gets the input next, all while retaining the power to exit when it’s “done thinking.” I tried this on MNIST and showed that it’s possible to train these networks with standard gradient descent (Yay modern auto-grad!). If we string together enough specialized experts for everything from vision to language to audio, we might have the basis for a fully integrated AI “brain” that can handle real-time inputs and hefty data, and maybe — just maybe — cross the threshold into bona fide consciousness. Who knows, though? These are half-baked, fun, and speculative ideas.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/signal_brain.png" alt="A brain-shaped network of teal nodes with an amber signal circling back into itself. Sight, sound, and touch feed it from the left." width="2400" height="1350">
+<figcaption><b>A signal that runs back into itself.</b> The senses feed a brain-shaped network, and one signal circles through nearly the same nodes, meeting its own traces on every pass.</figcaption>
+</figure>
+
+<hr>
+
+<p>The world is a flood with justified but sometimes excessive hype about Artificial Intelligence (AI). After all, faster ways to compute human-like performance around mundane tasks may pave the way towards a dramatically better standard of living for many. There’s obviously <a href="https://darioamodei.com/machines-of-loving-grace">pros and cons</a> here, but its upcoming pervasiveness in society is undeniable. So, when <a href="https://ai.meta.com/research/">Meta FAIR</a> published their recent paper, Training<em> <a href="https://arxiv.org/abs/2412.06769">Large Language Models to Reason in a Continuous Latent Space</a></em>, I felt as though I needed to write about it. You see, I am somewhat of an AI researcher myself. Not in a very traditional sense, because I train language models to understand valuable molecules like proteins, but I still have a solid technical grasp of the field. For some time now, I’ve been holding onto something I think could be a relevant idea in unlocking the mystical AGI (Artificial General Intelligence) or ASI (Artificial Super Intelligence) that researchers have dreamed about for decades. Specifically, conscious versions of these types of agents. Do I have any concrete evidence to support these ideas? Absolutely not. This here, is a set of mostly philosophical ramblings about my frequent attempts to define the purest, most fundamental assumptions about what may make up a conscious experience — and how applying these ideas may significantly enhance our current AI systems. After my ramblings I implement some of these ideas in Python, which showcase some potential!</p>
+
+<p>So why mention this now? Well, this recent FAIR paper is getting just a little too close to my idea, and I’d at least like it on the record that I thought of something like this, regardless of how correct or useful it will be in the future. So, buckle up if this seems interesting, or don’t — you won’t hurt my feelings.</p>
+
+<h2>Consciousness as a Gradient</h2>
+
+<p>Consciousness, often described alongside the <em>hard</em> problem of consciousness, may be the most difficult gradient for humankind to classify and study. It seems clear to me that it is at least a gradient — beyond (perfectly reasonable) philosophies like panpsychism (1), a rock is clearly not conscious, and my personal experience is clearly consciousness to me. Somewhere throughout development from cells to child, one seems to gradually deploy a conscious experience until one undeniably identifies one’s self, or, at least some illusion of self.</p>
+
+<p>Still, despite the high similarity between humans, and excellent ways to communicate about our conscious experience in expressions, words, music, art, etc., one can never truly be assured that other humans deploy their own conscious experience. So, seemingly because consciousness is some extension of self-awareness, thinking, philosophizing, studying, and measuring this phenomenon is exceedingly hard. Instead of even attempting that rigorously, I currently like to think about consciousness by assuming its fundamental components are</p>
+
+<p>1.) some abstract signal and</p>
+
+<p>2.) the information it carries and</p>
+
+<p>3.) a complex circuit to propagate in</p>
+
+<p>By information, I mean the literal “fully” defined physical state of a system. Although, I probably personally attach more physiochemical descriptions that are relevant to biology because I often think about this with context to neuroscience and proteins.</p>
+
+<h2>Signal and Circuit Thought Experiment</h2>
+
+<p>What’s more interesting is the abstract signal and circuit. I have a wacky thought experiment to help understand my conception.</p>
+
+<p>Imagine you are standing in a fairly dark room. You are facing a one-sided mirror that is illuminated from the back, so the light is bouncing off of you and into the mirror — you can see some sort of reflection of yourself. Now, imagine you start walking around the mirror. You can clearly see yourself when you are in front of it and not when behind. Slowly you start speeding up. This behavior doesn’t get more interesting until you are going really, really fast. As you approach the speed of light, what happens? Obviously, I’m not quite sure, but I like to imagine my reflection “lasting longer” as a function of my speed. What happens if you could exceed the speed of light? Presumably, if you moved fast enough you may see your reflection from the <em>previous</em> rotation as you come through for the next. This captures the essence of my idea.</p>
+
+<p>The abstract signal I mentioned is something like the reflection. When the situation generating the reflection takes on some properties, the reflection can sort of “see” itself. Now, I just assumed faster than light travel to imagine these weird properties, but it’s not necessary at all. Assuming the light generating the reflection <em>augments</em> the material of the mirror in some way, like heating it up slightly, the signal is “seeing” itself during each revolution.</p>
+
+<p>To summarize, the idea is that when there is some sort of circuit with the right type of structure, a signal can start and propagate through it to end up continuously running into itself or some byproduct of itself. This is especially easy to imagine within the neural networks of the brain: An initial action potential may trigger countless other activations, all the while secreting chemical factors and augmenting the protein expression of the original cell. The vast interconnectedness of the network, assuming a certain level looping and branching, almost necessitates that any signal will eventually travel through its origin — and this origin is still modified from the signal’s inception.</p>
+
+<p>And so, I’m trying to argue that within a significantly complex circuit a given signal may exhibit a basic form of self-awareness. A signal “seeing” itself, augmenting and reading information about itself via memory mechanisms in its surroundings. If consciousness does arise as a function of network complexity, it may imply that our conscious experience is entirely due to our signal-processing apparatus and continuous sensory inputs. Basically, the complexity of the brain enables signal-seeing, and the signal is constantly refreshed from our senses.</p>
+
+<blockquote>
+<p><strong>Interactive simulation: How long does a signal last?</strong></p>
+<p>A signal enters at the amber node and moves to every neighbor at each step. Copies die at random, a little more often as time goes on, and the outlined nodes absorb them. The strip below keeps the history, with one row for each node. Raise the mean degree and watch the signal start to feed itself.</p>
+<p><a href="https://lhallee.github.io/blog/how-to-build-conscious-agi.html#lab-residence">Try the interactive version on lhallee.github.io &rarr;</a></p>
+</blockquote>
+
+<h2>Another Thought Experiment</h2>
+
+<p>I think this lends itself to another thought experiment. It has to do with an adult human entity who is anatomically complete except for the fact that their brain has never received an outside stimulus. No sight, sound, smell, touch, or taste signal has ever been sent to this imaginary brain. Not even things like temperature, pain, or hunger. They are almost completely detached from reality, except that they inhabit space with some complex organized structure. The question is: is this person conscious? Are they aware of themselves? Or of anything for that matter? Obviously, I’m not sure, I have never been in these shoes. But it’s hard to imagine that person being aware of anything — living in an abstract dream of solitude.</p>
+
+<p>If all my senses were removed from me now, I could entertain myself with my previous world view and knowledge. But without any outside input ever? I personally (currently) believe this person would not be conscious. With this in mind, it seems intuitive that our conscious experience arises as a byproduct of how we process signals from constant inputs. <strong>After all, we’re not very aware when we’re asleep</strong>. It makes sense that our signal-processing system would evolve together with conscious experience in a way that enhances sensitivity to sexual selection, ultimately reinforcing its own development (maybe?). But how are we ever going to verify consciousness as an emergent behavior of our input processing?</p>
+
+<h2>Simulating Residence Time (RT)</h2>
+
+<p>Well, for starters, if the “complexity” of a network allows for a signal to see itself, we should be able to simulate how signals could flow along simplistic network. I’m sure network dynamics like this have been explored before, but let’s give it a shot from scratch with some basic directed graphs.</p>
+
+<p>First, I’m going to try and coin a concept called residence time (RT) (2), which is the number of “time-steps” a signal exists in a network for. To simulate and study RT, let’s generate random directed graphs with one input node and multiple output nodes. To prevent some trivial infinite looping (which is very common and somewhat supports our ideas!) we will terminate any given signal with some probability <em>p_stop</em>. Even with this random termination there are common infinite loops, so we will increase <em>p_stop</em> gradually so that there is always eventually termination. Then, we can vary the number of nodes and average degree of connectedness (how many edges each node has on average) and simulate these systems. If a signal resides at a node for timestep <em>n</em>, we will move it to all neighbors at timestep <em>n+1</em>, terminating them randomly based on <em>p_stop</em>. A signal is also terminated if it reaches an output node.</p>
+
+<p>For proof of concept, let’s input a single signal to the input node and see how long it lasts while varying the size and connectedness of the graph.</p>
+
+<p>Each simulation looks something like this:</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/signal_short_residence.gif" alt="Animation of a signal moving through a random directed graph and dying out after 129 steps." width="1000" height="1000">
+<figcaption><b>short-lived RT signal-network combo</b></figcaption>
+</figure>
+
+<p>This particular signal-network combo has an RT of 129 steps, while the one below has a much longer RT with the same node count and average connectedness.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/signal_long_residence.gif" alt="Animation of a signal that keeps circulating through a random directed graph for 1,000 steps." width="480" height="480">
+<figcaption><b>1000 steps of a very long RT signal-network combo</b></figcaption>
+</figure>
+
+<p>The entire network is generated at random, as well as where the input and output nodes are. Obviously this leads so some variability. At scale, we can look at basic trends by looking at RT over a range of total nodes and connectedness with 10 experiments for every combination with different random seeds.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/residence_trends.png" alt="Two line plots. Mean residence time rises with the number of nodes and rises much more steeply with the mean node degree." width="2400" height="1040">
+<figcaption><b>Signals last longer in larger and denser graphs.</b> <b>A</b>, mean residence time against the number of nodes. <b>B</b>, mean residence time against the mean node degree, which climbs far more steeply.</figcaption>
+</figure>
+
+<p>Unsurprisingly, the size and connectedness of the graph greatly affect the RT of the signal. I hypothesized before that the connectedness would have a greater impact, which appears to be true.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/signal_history.png" alt="A heat map of 200 nodes over 30,000 time steps. Activity is bright at the start and dims toward the end." width="2400" height="1320">
+<figcaption><b>A plot of the entire signal history for one of the longest RT signal-network combos of our experiments.</b> Each row is a node, and brighter means more active.</figcaption>
+</figure>
+
+<p>Okay, so what? Can we actually do anything with this? Well, with this RT relationship as a given, we may be able to take advantage of it in neural networks. In comes a style of neural networks I’ve been calling <em>Self-Gated Latent Reasoners</em> (SGLR) (3). The basic idea is to set up many specialized small neural network “experts” (like Mixture-of-Experts) and have a gating network decide where input latents are routed. The difference to Mixture-of-Experts is that we add options for the network to self-terminate the latent signal when it is ready to make a prediction. These sort of gating mechanisms are easily set up in PyTorch, and can allow for a network to learn how to continuously cycle through different experts with different specializations (MLP vs. CNN vs. transformer, for example) until it decides the latent is refined in the right way to make a prediction that minimizes some loss.</p>
+
+<p>Would such a network really be optimizable with standard gradient descent? Yep! Modern auto-grad libraries are exceptional at accurately keeping track of necessary gradients, regardless of how many times a specific network section was called. Let’s try out this concept on MNIST with some MLP experts and CNN experts just to prove this point.</p>
+
+<p>Here’s an 8-expert SGLR network with 4 MLP experts and 4 CNNs with different kernel sizes, dilation, and strides.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/gated_reasoner.png" alt="A handwritten seven becomes a latent vector, a gate routes it to one of four MLP or four CNN experts, the result loops back, and an exit leads to a classifier." width="2400" height="1480">
+<figcaption><b>One gate, eight experts, and an exit.</b> The image becomes a latent <i>z</i>, the gate sends it to one expert, and the result returns to the gate until it chooses to leave for the classifier. The numbers are parameters per expert, and the whole network has 8,328,295.</figcaption>
+</figure>
+
+<p>Each forward pass featurizes the MNIST input, and then passes the latent through the router, then the chosen expert, then the router, then the chosen expert, etc., until the network decides that it is done “thinking.” After this exit/termination signal (which is modeled as a 9th expert) a final classifier is applied to the latent.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/training_curves.png" alt="Two line plots over 58 epochs. Training and test loss fall toward 0.1 while training and test accuracy rise to about 97%." width="2400" height="1040">
+<figcaption><b>SGLR with 4 MLP experts, 4 CNNs, and 1 gate, processing the latent up to a maximum of number_of_experts * 2 times. Most runs and hyper parameters yield 97–98% test accuracy on MNIST.</b> <b>A</b>, loss. <b>B</b>, accuracy.</figcaption>
+</figure>
+
+<p>As we can see, this type of network is clearly optimizable, achieving a fairly standard accuracy on the test set of MNIST. Looking at the order that experts were called in, we see that each digit is processed in different ways on average.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/expert_routes.png" alt="For each digit from 0 to 9, the five most common orders of experts drawn as numbered chips, with bars for how often each occurred." width="2400" height="2000">
+<figcaption><b>Top usage patterns for each digit of MNIST test set. This example had 8 total experts, where the model chose 9 after each of these patterns to exit the latent “reasoning” and move to classification.</b> Each row is one order of experts, the five most common are shown for each digit, and the ring marks the exit.</figcaption>
+</figure>
+
+<h2>Towards an AGI “Brain”</h2>
+
+<p>So, to conclude, how might we advance towards AGI with these concepts? And how might we make it conscious (if one would like to do that)? Well, we know the brain has several distinct macroscopic anatomical structures that handle different types of processing. Let’s reference up to date neuroscience and replicate those sections with sets of neural networks. We can use transformers for most processing regions, but small MLPs may suffice for specific cell-cell networks, while CNNs may make more ideal kernels to replicate the eye or ear processing.</p>
+
+<p>Then, we connect each “brain” section to every other “brain” section with our gated routing networks, probably a fairly large MLP or small transformer block(s). One for each possible connection between sections would be an obvious starting point, but some pruning may help here.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/gated_brain.png" alt="A brain outline holding seven discs with attention maps, convolution stacks, and small networks, joined by lines that carry gates, with an eye and a sound wave feeding two of them." width="2400" height="1440">
+<figcaption><b>Sections of a brain, each with its own kind of network.</b> Transformers, CNNs, and small MLPs stand in for different regions, a camera and a microphone feed them, and gates on the connections decide where a signal goes next.</figcaption>
+</figure>
+
+<p>This network could be trained to denoise or auto-complete internet-scale data using joint-embedding objectives, while simultaneously processing real-time inputs from devices like cameras (acting as eyes) and microphones (acting as ears). If desired, one could move away from switch-transformer-like routing and use multiple “brain” sections at the same time. One could enhance this idea with hierarchical UNET-style skip connections between modalities. You could even add skip connections between the constant inputs and the internet data. The sky is the limit as long as you train the system to use all its components and penalize it for not “thinking” enough or too little to do a given task.</p>
+
+<p>So would this system be AGI? Would it be conscious? I think it might be, but who knows. These concepts were fun to think about, I hope you enjoyed reading 😊</p>
+
+<p>If you are interested in a more in-depth analysis you can check out the code <a href="https://github.com/lhallee/Self-Gated-Latent-Reasoners">here</a>. Want to discuss these ideas further or test something out yourself? Feel free to open an issue or pull request.</p>
+
+<h2>Notes</h2>
+
+<p>(1) I actually really love non-traditional views about consciousness like panpsychism. David Hoffman’s ideas, cosmological natural selection, ruliad-like conceptions from Wolfram’s framework, etc.</p>
+
+<p>(2) Upon later searching, Residence Time has already been used in a similar way in statistics and reservoir inflow and outflows. Neat!</p>
+
+<p>(3) I want to shout out this awesome 2022 paper looking at some similar concepts. I was originally calling my idea Gated recurrence, go figure! <a href="https://elifesciences.org/articles/71801">https://elifesciences.org/articles/71801</a></p>
+
+<hr>
+<p><em>Originally published on <a href="https://lhallee.github.io/blog/how-to-build-conscious-agi.html">lhallee.github.io</a> with interactive simulations.</em></p>
+]]></content:encoded>
     </item>
   </channel>
 </rss>

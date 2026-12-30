@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>How to build Conscious AGI | Substack Handoff</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #07090d;
+    --panel: #0e1219;
+    --border: #222938;
+    --ink: #f1f3f6;
+    --soft: #c3c9d4;
+    --muted: #8b93a3;
+    --accent: #5eead4;
+    --accent-ink: #071210;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.65;
+  }
+  .shell {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .dek {
+    margin: 0 0 18px;
+    color: var(--soft);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .card p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #151b26;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn.small {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .field-label {
+    min-width: 96px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .field code {
+    flex: 1;
+    min-width: 220px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .status {
+    font-size: 13px;
+    color: var(--accent);
+    min-height: 1.2em;
+  }
+  .preview-wrap {
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+  }
+  .preview-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  #substack-body {
+    color: var(--soft);
+    font-size: 16px;
+    line-height: 1.72;
+  }
+  #substack-body h2, #substack-body h3, #substack-body h4 {
+    color: var(--ink);
+    line-height: 1.3;
+    margin-top: 1.8em;
+  }
+  #substack-body a { color: var(--accent); }
+  #substack-body figure {
+    margin: 26px 0;
+  }
+  #substack-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+  }
+  #substack-body figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  #substack-body blockquote {
+    margin: 24px 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--panel);
+    border-radius: 0 8px 8px 0;
+  }
+  #substack-body hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="eyebrow">Substack Handoff &middot; Minds and Molecules</div>
+  <h1 id="post-title">How to build Conscious AGI</h1>
+  <p class="dek" id="post-subtitle">I’m really intrigued by FAIR’s new work on training large language models to reason in a continuous latent space, because it’s brushing up against an idea I’ve had about consciousness for a while.</p>
+  <div class="meta">
+    <span>Published 2025-01-01</span>
+    <a href="https://lhallee.github.io/blog/how-to-build-conscious-agi.html">Live essay on lhallee.github.io</a>
+    <a href="../index.html">Blog index</a>
+  </div>
+
+  <section class="card">
+    <h2>1. New post (email subscribers)</h2>
+    <p>Substack RSS import skips email delivery, so for a brand-new essay copy the cleaned body HTML below and paste it into a new draft.</p>
+    <div class="actions">
+      <button class="btn primary" type="button" id="copy-rich-btn">Copy rich HTML</button>
+      <button class="btn" type="button" data-copy-target="post-title">Copy title</button>
+      <button class="btn" type="button" data-copy-target="post-subtitle">Copy subtitle</button>
+      <a class="btn" href="https://mindsandmolecules.substack.com/publish/post" target="_blank" rel="noopener">Open new Substack draft</a>
+      <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="field"><span class="field-label">Cover</span><code id="cover-url">https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/cover.png</code><button class="btn small" type="button" data-copy-target="cover-url">Copy URL</button><a class="btn small" href="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/cover.png" target="_blank" rel="noopener">Open</a></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Import or update via RSS</h2>
+    <p>Use the single-post feed to import this essay alone, or the full feed with <strong>Update existing posts</strong> checked when refreshing edited essays.</p>
+    <div class="field">
+      <span class="field-label">Single post</span>
+      <code id="single-rss-url">https://lhallee.github.io/blog/substack/how-to-build-conscious-agi.xml</code>
+      <button class="btn small" type="button" data-copy-target="single-rss-url">Copy URL</button>
+    </div>
+    <div class="field">
+      <span class="field-label">Full feed</span>
+      <code id="full-rss-url">https://lhallee.github.io/blog/feed.xml</code>
+      <button class="btn small" type="button" data-copy-target="full-rss-url">Copy URL</button>
+    </div>
+    <div class="actions" style="margin-top: 14px;">
+      <a class="btn" href="https://mindsandmolecules.substack.com/publish/import" target="_blank" rel="noopener">Open Substack Importer</a>
+      <a class="btn" href="https://mindsandmolecules.substack.com/publish/posts" target="_blank" rel="noopener">Open Substack Posts Dashboard</a>
+    </div>
+  </section>
+
+  <div class="preview-wrap">
+    <div class="preview-label">Cleaned Substack body preview</div>
+    <div id="substack-body">
+<h2>TL;DR</h2>
+
+<p>I’m really intrigued by FAIR’s new work on training large language models to reason in a continuous latent space, because it’s brushing up against an idea I’ve had about consciousness for a while. My notion basically boils down to thinking of consciousness as a “signal” in a network so large and interconnected that it can’t help but run back into itself, effectively “seeing” itself in a way reminiscent of self-awareness. This might be the key to a type of AGI if we set up neural networks — or “brain sections” — and let signals zip around, refine each other, and eventually self-terminate when they’re ready to predict or act.</p>
+
+<p>To test these thoughts on a smaller scale, I simulate how signals bounce around random directed graphs to measure how long they persist. Then I build on that with my Self-Gated Latent Reasoners, where a gating mechanism decides which specialized mini-network (CNN, MLP, transformer, etc.) gets the input next, all while retaining the power to exit when it’s “done thinking.” I tried this on MNIST and showed that it’s possible to train these networks with standard gradient descent (Yay modern auto-grad!). If we string together enough specialized experts for everything from vision to language to audio, we might have the basis for a fully integrated AI “brain” that can handle real-time inputs and hefty data, and maybe — just maybe — cross the threshold into bona fide consciousness. Who knows, though? These are half-baked, fun, and speculative ideas.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/signal_brain.png" alt="A brain-shaped network of teal nodes with an amber signal circling back into itself. Sight, sound, and touch feed it from the left." width="2400" height="1350">
+<figcaption><b>A signal that runs back into itself.</b> The senses feed a brain-shaped network, and one signal circles through nearly the same nodes, meeting its own traces on every pass.</figcaption>
+</figure>
+
+<hr>
+
+<p>The world is a flood with justified but sometimes excessive hype about Artificial Intelligence (AI). After all, faster ways to compute human-like performance around mundane tasks may pave the way towards a dramatically better standard of living for many. There’s obviously <a href="https://darioamodei.com/machines-of-loving-grace">pros and cons</a> here, but its upcoming pervasiveness in society is undeniable. So, when <a href="https://ai.meta.com/research/">Meta FAIR</a> published their recent paper, Training<em> <a href="https://arxiv.org/abs/2412.06769">Large Language Models to Reason in a Continuous Latent Space</a></em>, I felt as though I needed to write about it. You see, I am somewhat of an AI researcher myself. Not in a very traditional sense, because I train language models to understand valuable molecules like proteins, but I still have a solid technical grasp of the field. For some time now, I’ve been holding onto something I think could be a relevant idea in unlocking the mystical AGI (Artificial General Intelligence) or ASI (Artificial Super Intelligence) that researchers have dreamed about for decades. Specifically, conscious versions of these types of agents. Do I have any concrete evidence to support these ideas? Absolutely not. This here, is a set of mostly philosophical ramblings about my frequent attempts to define the purest, most fundamental assumptions about what may make up a conscious experience — and how applying these ideas may significantly enhance our current AI systems. After my ramblings I implement some of these ideas in Python, which showcase some potential!</p>
+
+<p>So why mention this now? Well, this recent FAIR paper is getting just a little too close to my idea, and I’d at least like it on the record that I thought of something like this, regardless of how correct or useful it will be in the future. So, buckle up if this seems interesting, or don’t — you won’t hurt my feelings.</p>
+
+<h2>Consciousness as a Gradient</h2>
+
+<p>Consciousness, often described alongside the <em>hard</em> problem of consciousness, may be the most difficult gradient for humankind to classify and study. It seems clear to me that it is at least a gradient — beyond (perfectly reasonable) philosophies like panpsychism (1), a rock is clearly not conscious, and my personal experience is clearly consciousness to me. Somewhere throughout development from cells to child, one seems to gradually deploy a conscious experience until one undeniably identifies one’s self, or, at least some illusion of self.</p>
+
+<p>Still, despite the high similarity between humans, and excellent ways to communicate about our conscious experience in expressions, words, music, art, etc., one can never truly be assured that other humans deploy their own conscious experience. So, seemingly because consciousness is some extension of self-awareness, thinking, philosophizing, studying, and measuring this phenomenon is exceedingly hard. Instead of even attempting that rigorously, I currently like to think about consciousness by assuming its fundamental components are</p>
+
+<p>1.) some abstract signal and</p>
+
+<p>2.) the information it carries and</p>
+
+<p>3.) a complex circuit to propagate in</p>
+
+<p>By information, I mean the literal “fully” defined physical state of a system. Although, I probably personally attach more physiochemical descriptions that are relevant to biology because I often think about this with context to neuroscience and proteins.</p>
+
+<h2>Signal and Circuit Thought Experiment</h2>
+
+<p>What’s more interesting is the abstract signal and circuit. I have a wacky thought experiment to help understand my conception.</p>
+
+<p>Imagine you are standing in a fairly dark room. You are facing a one-sided mirror that is illuminated from the back, so the light is bouncing off of you and into the mirror — you can see some sort of reflection of yourself. Now, imagine you start walking around the mirror. You can clearly see yourself when you are in front of it and not when behind. Slowly you start speeding up. This behavior doesn’t get more interesting until you are going really, really fast. As you approach the speed of light, what happens? Obviously, I’m not quite sure, but I like to imagine my reflection “lasting longer” as a function of my speed. What happens if you could exceed the speed of light? Presumably, if you moved fast enough you may see your reflection from the <em>previous</em> rotation as you come through for the next. This captures the essence of my idea.</p>
+
+<p>The abstract signal I mentioned is something like the reflection. When the situation generating the reflection takes on some properties, the reflection can sort of “see” itself. Now, I just assumed faster than light travel to imagine these weird properties, but it’s not necessary at all. Assuming the light generating the reflection <em>augments</em> the material of the mirror in some way, like heating it up slightly, the signal is “seeing” itself during each revolution.</p>
+
+<p>To summarize, the idea is that when there is some sort of circuit with the right type of structure, a signal can start and propagate through it to end up continuously running into itself or some byproduct of itself. This is especially easy to imagine within the neural networks of the brain: An initial action potential may trigger countless other activations, all the while secreting chemical factors and augmenting the protein expression of the original cell. The vast interconnectedness of the network, assuming a certain level looping and branching, almost necessitates that any signal will eventually travel through its origin — and this origin is still modified from the signal’s inception.</p>
+
+<p>And so, I’m trying to argue that within a significantly complex circuit a given signal may exhibit a basic form of self-awareness. A signal “seeing” itself, augmenting and reading information about itself via memory mechanisms in its surroundings. If consciousness does arise as a function of network complexity, it may imply that our conscious experience is entirely due to our signal-processing apparatus and continuous sensory inputs. Basically, the complexity of the brain enables signal-seeing, and the signal is constantly refreshed from our senses.</p>
+
+<blockquote>
+<p><strong>Interactive simulation: How long does a signal last?</strong></p>
+<p>A signal enters at the amber node and moves to every neighbor at each step. Copies die at random, a little more often as time goes on, and the outlined nodes absorb them. The strip below keeps the history, with one row for each node. Raise the mean degree and watch the signal start to feed itself.</p>
+<p><a href="https://lhallee.github.io/blog/how-to-build-conscious-agi.html#lab-residence">Try the interactive version on lhallee.github.io &rarr;</a></p>
+</blockquote>
+
+<h2>Another Thought Experiment</h2>
+
+<p>I think this lends itself to another thought experiment. It has to do with an adult human entity who is anatomically complete except for the fact that their brain has never received an outside stimulus. No sight, sound, smell, touch, or taste signal has ever been sent to this imaginary brain. Not even things like temperature, pain, or hunger. They are almost completely detached from reality, except that they inhabit space with some complex organized structure. The question is: is this person conscious? Are they aware of themselves? Or of anything for that matter? Obviously, I’m not sure, I have never been in these shoes. But it’s hard to imagine that person being aware of anything — living in an abstract dream of solitude.</p>
+
+<p>If all my senses were removed from me now, I could entertain myself with my previous world view and knowledge. But without any outside input ever? I personally (currently) believe this person would not be conscious. With this in mind, it seems intuitive that our conscious experience arises as a byproduct of how we process signals from constant inputs. <strong>After all, we’re not very aware when we’re asleep</strong>. It makes sense that our signal-processing system would evolve together with conscious experience in a way that enhances sensitivity to sexual selection, ultimately reinforcing its own development (maybe?). But how are we ever going to verify consciousness as an emergent behavior of our input processing?</p>
+
+<h2>Simulating Residence Time (RT)</h2>
+
+<p>Well, for starters, if the “complexity” of a network allows for a signal to see itself, we should be able to simulate how signals could flow along simplistic network. I’m sure network dynamics like this have been explored before, but let’s give it a shot from scratch with some basic directed graphs.</p>
+
+<p>First, I’m going to try and coin a concept called residence time (RT) (2), which is the number of “time-steps” a signal exists in a network for. To simulate and study RT, let’s generate random directed graphs with one input node and multiple output nodes. To prevent some trivial infinite looping (which is very common and somewhat supports our ideas!) we will terminate any given signal with some probability <em>p_stop</em>. Even with this random termination there are common infinite loops, so we will increase <em>p_stop</em> gradually so that there is always eventually termination. Then, we can vary the number of nodes and average degree of connectedness (how many edges each node has on average) and simulate these systems. If a signal resides at a node for timestep <em>n</em>, we will move it to all neighbors at timestep <em>n+1</em>, terminating them randomly based on <em>p_stop</em>. A signal is also terminated if it reaches an output node.</p>
+
+<p>For proof of concept, let’s input a single signal to the input node and see how long it lasts while varying the size and connectedness of the graph.</p>
+
+<p>Each simulation looks something like this:</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/signal_short_residence.gif" alt="Animation of a signal moving through a random directed graph and dying out after 129 steps." width="1000" height="1000">
+<figcaption><b>short-lived RT signal-network combo</b></figcaption>
+</figure>
+
+<p>This particular signal-network combo has an RT of 129 steps, while the one below has a much longer RT with the same node count and average connectedness.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/signal_long_residence.gif" alt="Animation of a signal that keeps circulating through a random directed graph for 1,000 steps." width="480" height="480">
+<figcaption><b>1000 steps of a very long RT signal-network combo</b></figcaption>
+</figure>
+
+<p>The entire network is generated at random, as well as where the input and output nodes are. Obviously this leads so some variability. At scale, we can look at basic trends by looking at RT over a range of total nodes and connectedness with 10 experiments for every combination with different random seeds.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/residence_trends.png" alt="Two line plots. Mean residence time rises with the number of nodes and rises much more steeply with the mean node degree." width="2400" height="1040">
+<figcaption><b>Signals last longer in larger and denser graphs.</b> <b>A</b>, mean residence time against the number of nodes. <b>B</b>, mean residence time against the mean node degree, which climbs far more steeply.</figcaption>
+</figure>
+
+<p>Unsurprisingly, the size and connectedness of the graph greatly affect the RT of the signal. I hypothesized before that the connectedness would have a greater impact, which appears to be true.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/signal_history.png" alt="A heat map of 200 nodes over 30,000 time steps. Activity is bright at the start and dims toward the end." width="2400" height="1320">
+<figcaption><b>A plot of the entire signal history for one of the longest RT signal-network combos of our experiments.</b> Each row is a node, and brighter means more active.</figcaption>
+</figure>
+
+<p>Okay, so what? Can we actually do anything with this? Well, with this RT relationship as a given, we may be able to take advantage of it in neural networks. In comes a style of neural networks I’ve been calling <em>Self-Gated Latent Reasoners</em> (SGLR) (3). The basic idea is to set up many specialized small neural network “experts” (like Mixture-of-Experts) and have a gating network decide where input latents are routed. The difference to Mixture-of-Experts is that we add options for the network to self-terminate the latent signal when it is ready to make a prediction. These sort of gating mechanisms are easily set up in PyTorch, and can allow for a network to learn how to continuously cycle through different experts with different specializations (MLP vs. CNN vs. transformer, for example) until it decides the latent is refined in the right way to make a prediction that minimizes some loss.</p>
+
+<p>Would such a network really be optimizable with standard gradient descent? Yep! Modern auto-grad libraries are exceptional at accurately keeping track of necessary gradients, regardless of how many times a specific network section was called. Let’s try out this concept on MNIST with some MLP experts and CNN experts just to prove this point.</p>
+
+<p>Here’s an 8-expert SGLR network with 4 MLP experts and 4 CNNs with different kernel sizes, dilation, and strides.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/gated_reasoner.png" alt="A handwritten seven becomes a latent vector, a gate routes it to one of four MLP or four CNN experts, the result loops back, and an exit leads to a classifier." width="2400" height="1480">
+<figcaption><b>One gate, eight experts, and an exit.</b> The image becomes a latent <i>z</i>, the gate sends it to one expert, and the result returns to the gate until it chooses to leave for the classifier. The numbers are parameters per expert, and the whole network has 8,328,295.</figcaption>
+</figure>
+
+<p>Each forward pass featurizes the MNIST input, and then passes the latent through the router, then the chosen expert, then the router, then the chosen expert, etc., until the network decides that it is done “thinking.” After this exit/termination signal (which is modeled as a 9th expert) a final classifier is applied to the latent.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/training_curves.png" alt="Two line plots over 58 epochs. Training and test loss fall toward 0.1 while training and test accuracy rise to about 97%." width="2400" height="1040">
+<figcaption><b>SGLR with 4 MLP experts, 4 CNNs, and 1 gate, processing the latent up to a maximum of number_of_experts * 2 times. Most runs and hyper parameters yield 97–98% test accuracy on MNIST.</b> <b>A</b>, loss. <b>B</b>, accuracy.</figcaption>
+</figure>
+
+<p>As we can see, this type of network is clearly optimizable, achieving a fairly standard accuracy on the test set of MNIST. Looking at the order that experts were called in, we see that each digit is processed in different ways on average.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/expert_routes.png" alt="For each digit from 0 to 9, the five most common orders of experts drawn as numbered chips, with bars for how often each occurred." width="2400" height="2000">
+<figcaption><b>Top usage patterns for each digit of MNIST test set. This example had 8 total experts, where the model chose 9 after each of these patterns to exit the latent “reasoning” and move to classification.</b> Each row is one order of experts, the five most common are shown for each digit, and the ring marks the exit.</figcaption>
+</figure>
+
+<h2>Towards an AGI “Brain”</h2>
+
+<p>So, to conclude, how might we advance towards AGI with these concepts? And how might we make it conscious (if one would like to do that)? Well, we know the brain has several distinct macroscopic anatomical structures that handle different types of processing. Let’s reference up to date neuroscience and replicate those sections with sets of neural networks. We can use transformers for most processing regions, but small MLPs may suffice for specific cell-cell networks, while CNNs may make more ideal kernels to replicate the eye or ear processing.</p>
+
+<p>Then, we connect each “brain” section to every other “brain” section with our gated routing networks, probably a fairly large MLP or small transformer block(s). One for each possible connection between sections would be an obvious starting point, but some pruning may help here.</p>
+
+<figure><img src="https://lhallee.github.io/assets/blog/how-to-build-conscious-agi/gated_brain.png" alt="A brain outline holding seven discs with attention maps, convolution stacks, and small networks, joined by lines that carry gates, with an eye and a sound wave feeding two of them." width="2400" height="1440">
+<figcaption><b>Sections of a brain, each with its own kind of network.</b> Transformers, CNNs, and small MLPs stand in for different regions, a camera and a microphone feed them, and gates on the connections decide where a signal goes next.</figcaption>
+</figure>
+
+<p>This network could be trained to denoise or auto-complete internet-scale data using joint-embedding objectives, while simultaneously processing real-time inputs from devices like cameras (acting as eyes) and microphones (acting as ears). If desired, one could move away from switch-transformer-like routing and use multiple “brain” sections at the same time. One could enhance this idea with hierarchical UNET-style skip connections between modalities. You could even add skip connections between the constant inputs and the internet data. The sky is the limit as long as you train the system to use all its components and penalize it for not “thinking” enough or too little to do a given task.</p>
+
+<p>So would this system be AGI? Would it be conscious? I think it might be, but who knows. These concepts were fun to think about, I hope you enjoyed reading 😊</p>
+
+<p>If you are interested in a more in-depth analysis you can check out the code <a href="https://github.com/lhallee/Self-Gated-Latent-Reasoners">here</a>. Want to discuss these ideas further or test something out yourself? Feel free to open an issue or pull request.</p>
+
+<h2>Notes</h2>
+
+<p>(1) I actually really love non-traditional views about consciousness like panpsychism. David Hoffman’s ideas, cosmological natural selection, ruliad-like conceptions from Wolfram’s framework, etc.</p>
+
+<p>(2) Upon later searching, Residence Time has already been used in a similar way in statistics and reservoir inflow and outflows. Neat!</p>
+
+<p>(3) I want to shout out this awesome 2022 paper looking at some similar concepts. I was originally calling my idea Gated recurrence, go figure! <a href="https://elifesciences.org/articles/71801">https://elifesciences.org/articles/71801</a></p>
+
+<hr>
+<p><em>Originally published on <a href="https://lhallee.github.io/blog/how-to-build-conscious-agi.html">lhallee.github.io</a> with interactive simulations.</em></p>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var statusEl = document.getElementById("copy-status");
+  function setStatus(message) {
+    statusEl.textContent = message;
+  }
+  function fallbackCopyRich(element) {
+    var selection = window.getSelection();
+    var range = document.createRange();
+    range.selectNodeContents(element);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } finally {
+      selection.removeAllRanges();
+    }
+    return ok;
+  }
+  function fallbackCopyText(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } finally {
+      document.body.removeChild(area);
+    }
+    return ok;
+  }
+  document.getElementById("copy-rich-btn").addEventListener("click", function () {
+    var bodyEl = document.getElementById("substack-body");
+    var htmlPayload = bodyEl.innerHTML.trim();
+    var textPayload = bodyEl.innerText.trim();
+    if (navigator.clipboard && window.ClipboardItem) {
+      var item = new ClipboardItem({
+        "text/html": new Blob([htmlPayload], { type: "text/html" }),
+        "text/plain": new Blob([textPayload], { type: "text/plain" })
+      });
+      navigator.clipboard.write([item]).then(function () {
+        setStatus("Copied rich HTML.");
+      }, function () {
+        setStatus(fallbackCopyRich(bodyEl) ? "Copied rich HTML." : "Select the preview and press Ctrl+C.");
+      });
+    } else {
+      setStatus(fallbackCopyRich(bodyEl) ? "Copied rich HTML." : "Select the preview and press Ctrl+C.");
+    }
+  });
+  var buttons = document.querySelectorAll("[data-copy-target]");
+  for (var i = 0; i < buttons.length; i += 1) {
+    buttons[i].addEventListener("click", function () {
+      var target = document.getElementById(this.getAttribute("data-copy-target"));
+      var text = target ? target.textContent.trim() : "";
+      if (!text) { return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          setStatus("Copied.");
+        }, function () {
+          setStatus(fallbackCopyText(text) ? "Copied." : "Copy failed.");
+        });
+      } else {
+        setStatus(fallbackCopyText(text) ? "Copied." : "Copy failed.");
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
