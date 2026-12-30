@@ -28,6 +28,30 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build blog RSS feeds and Substack handoff pages
+        run: python3 tools/build_blog_feed.py
+      - name: Write Substack handoff summary
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          ZERO="0000000000000000000000000000000000000000"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "$ZERO" ]; then
+            python3 tools/build_blog_feed.py --handoff >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          mapfile -t ESSAY_PATHS < <(git diff --name-only "$BEFORE_SHA" "$HEAD_SHA" -- 'blog/*.html' 'assets/blog' | grep -v '^blog/index\.html$' || true)
+          TOOL_CHANGED=$(git diff --name-only "$BEFORE_SHA" "$HEAD_SHA" -- 'tools/build_blog_feed.py' || true)
+          if [ "${#ESSAY_PATHS[@]}" -gt 0 ]; then
+            python3 tools/build_blog_feed.py --handoff "${ESSAY_PATHS[@]}" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$TOOL_CHANGED" ]; then
+            python3 tools/build_blog_feed.py --handoff >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No Minds and Molecules essays changed in this deploy." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll

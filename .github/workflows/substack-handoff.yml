@@ -1,0 +1,84 @@
+name: Substack handoff preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "blog/*.html"
+      - "assets/blog/**"
+      - "tools/build_blog_feed.py"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build and validate RSS feeds and Substack handoff pages
+        run: |
+          python3 tools/build_blog_feed.py
+          python3 -c "
+          import pathlib, xml.etree.ElementTree as ET
+          files = [pathlib.Path('blog/feed.xml'), *sorted(pathlib.Path('blog/substack').glob('*.xml'))]
+          assert files, 'No RSS feeds generated'
+          for path in files:
+              ET.parse(path)
+              print(f'ok xml: {path}')
+          "
+
+      - name: Generate Substack handoff comment
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          git fetch --no-tags origin "$BASE_REF"
+          mapfile -t ESSAY_PATHS < <(git diff --name-only "origin/${BASE_REF}...HEAD" -- 'blog/*.html' 'assets/blog' | grep -v '^blog/index\.html$' || true)
+          TOOL_CHANGED=$(git diff --name-only "origin/${BASE_REF}...HEAD" -- 'tools/build_blog_feed.py' || true)
+          if [ "${#ESSAY_PATHS[@]}" -gt 0 ]; then
+            python3 tools/build_blog_feed.py --handoff "${ESSAY_PATHS[@]}" > /tmp/substack_handoff.md
+          elif [ -n "$TOOL_CHANGED" ]; then
+            python3 tools/build_blog_feed.py --handoff > /tmp/substack_handoff.md
+          else
+            printf '<!-- substack-handoff -->\nNo essay pages changed in this pull request.\n' > /tmp/substack_handoff.md
+          fi
+          cat /tmp/substack_handoff.md
+
+      - name: Post or update PR comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const marker = "<!-- substack-handoff -->";
+            const body = fs.readFileSync("/tmp/substack_handoff.md", "utf8");
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+              console.log(`Updated existing comment ${existing.id}`);
+            } else {
+              const created = await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body,
+              });
+              console.log(`Created comment ${created.data.id}`);
+            }
